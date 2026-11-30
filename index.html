@@ -10,6 +10,7 @@
   <meta name="theme-color" content="#065f46">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+</head>
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
 
   <!-- Header Comunitario -->
@@ -39,10 +40,11 @@
         <button type="button" onclick="abrirModalRol()" class="bg-slate-900 hover:bg-slate-800 text-xs px-3 py-1.5 rounded-lg font-medium transition">
           <i class="fa-solid fa-key mr-1"></i> Cambiar Rol / Clave
         </button>
+      </div>
     </div>
   </header>
 
-  <!-- Navegación de las 6 Pestañas -->
+  <!-- Navegación de las 7 Pestañas -->
   <nav class="bg-white border-b shadow-sm">
     <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto space-x-2 py-2">
       <button type="button" onclick="cambiarPestaña(1)" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-700 text-white flex items-center gap-2 whitespace-nowrap shadow-sm">
@@ -63,6 +65,9 @@
       <button type="button" onclick="cambiarPestaña(6)" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 whitespace-nowrap">
         <i class="fa-solid fa-chart-pie"></i> 6. Resumen y PDVSA
       </button>
+      <button type="button" onclick="cambiarPestaña(7)" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-book-open-reader"></i> 7. Guía & Buzón
+      </button>
     </div>
   </nav>
 
@@ -76,7 +81,12 @@
           <h2 class="text-sm font-bold text-slate-700 uppercase flex items-center gap-2">
             <i class="fa-solid fa-user-plus text-emerald-600"></i> Registro Vecinos y Negocios
           </h2>
-          <button type="button" onclick="limpiarFormulario()" class="text-xs text-emerald-700 hover:underline font-semibold">Limpiar</button>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="cambiarPestaña(7)" class="text-xs text-amber-700 hover:underline font-semibold">
+              <i class="fa-solid fa-circle-question mr-1"></i>¿Cómo llenar?
+            </button>
+            <button type="button" onclick="limpiarFormulario()" class="text-xs text-emerald-700 hover:underline font-semibold">Limpiar</button>
+          </div>
         </div>
 
         <div class="space-y-4">
@@ -196,7 +206,7 @@
                   <input type="number" step="0.01" id="camp-precio-18" placeholder="0.00" class="w-full pl-7 pr-2 py-1.5 border rounded-lg text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
                 </div>
               </div>
-             <div class="flex flex-col justify-between">
+              <div class="flex flex-col justify-between">
                 <label class="block text-[11px] font-semibold text-slate-600 mb-1 leading-tight">Grande (43kg)</label>
                 <div class="relative">
                   <span class="absolute left-2.5 top-2 text-xs text-slate-400 font-bold">Bs</span>
@@ -228,7 +238,12 @@
           <h2 class="text-sm font-bold text-slate-700 uppercase flex items-center gap-2">
             <i class="fa-solid fa-file-invoice-dollar text-emerald-600"></i> Registro de Pagos y Propinas
           </h2>
-          <button type="button" onclick="limpiarFormularioPago()" class="text-xs text-emerald-700 hover:underline font-semibold">Limpiar</button>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="cambiarPestaña(7)" class="text-xs text-amber-700 hover:underline font-semibold">
+              <i class="fa-solid fa-circle-question mr-1"></i>Ver Instructivo
+            </button>
+            <button type="button" onclick="limpiarFormularioPago()" class="text-xs text-emerald-700 hover:underline font-semibold">Limpiar</button>
+          </div>
         </div>
 
         <form id="formPagos" onsubmit="enviarPagoVecinal(event)" class="space-y-4">
@@ -309,7 +324,7 @@
             <div>
               <label class="block text-xs font-bold text-slate-600 uppercase mb-1">1º Comprobante de Pago (Capture -> Storage)</label>
               <input type="file" id="pago-capture" accept="image/*" onchange="previsualizarCaptureComprimido()" class="w-full p-1.5 border rounded-lg text-xs bg-white">
-              <div id="info-compresion-capture" class="text-[10px] text-emerald-700 mt-1">Se comprime automáticamente antes de subir a Supabase Storage (captures-gas).</div>
+              <div id="info-compresion-capture" class="text-[10px] text-emerald-700 mt-1">Sube capture o foto nítida donde se vean monto, fecha, banco y referencia.</div>
               <img id="preview-capture-img" class="hidden mt-2 max-h-36 rounded-lg border object-contain bg-white" alt="Vista previa capture">
             </div>
 
@@ -348,13 +363,11 @@
             </div>
           </div>
 
-       <div id="estado-confirmacion-pago" class="hidden text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2"></div>
+          <div id="estado-confirmacion-pago" class="hidden text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2"></div>
 
-        <button type="submit" id="btn-submit-pago" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg shadow-sm transition">
-          Registrar Pago y Validar
-        </button>
-
-          
+          <button type="submit" id="btn-submit-pago" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg shadow-sm transition">
+            Registrar Pago y Validar
+          </button>
         </form>
       </div>
 
@@ -437,7 +450,7 @@
 
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700 uppercase">Bombonas Pagadas en Operativo/span>
+              <span class="text-xs font-bold text-slate-700 uppercase">Bombonas Pagadas en Operativo</span>
               <span id="contador-bombonas-pagadas-vecino" class="text-[11px] font-semibold text-emerald-700">0 bombonas</span>
             </div>
             <div id="lista-bombonas-pagadas-vecino" class="space-y-2">
@@ -683,7 +696,7 @@
         <div class="bg-emerald-50/70 p-4 rounded-xl shadow-sm border border-emerald-200">
           <div class="text-[11px] font-bold text-emerald-800 uppercase">Neto PDVSA (Bombonas)</div>
           <div id="res-kpi-pdvsa" class="text-xl font-extrabold text-emerald-700 mt-1">Bs. 0.00</div>
-          <div class="text-[11px] text-emerald-700 mt-1">Sin propina · Menos devuelto</div>
+          <div class="text-[11px] text-emerald-700 mt-1">Subtotal bombonas − devuelto</div>
         </div>
         <div class="bg-amber-50/70 p-4 rounded-xl shadow-sm border border-amber-200">
           <div class="text-[11px] font-bold text-amber-800 uppercase">Propinas / Logística</div>
@@ -734,7 +747,7 @@
             <h3 class="text-xs font-bold text-slate-700 uppercase flex items-center gap-2">
               <i class="fa-solid fa-building-columns text-emerald-600"></i> Detalle de Recaudación: Efectivo y Pago Móvil por Banco Emisor
             </h3>
-            <p class="text-[11px] text-slate-500">Agrupación de cobros de la operativo seleccionada por método de pago y banco emisor</p>
+            <p class="text-[11px] text-slate-500">Agrupación de cobros del operativo seleccionado por método de pago y banco emisor</p>
           </div>
           <span id="res-badge-metodos-total" class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-bold">
             Total Métodos: Bs. 0.00
@@ -799,6 +812,120 @@
         </div>
       </div>
     </section>
+
+    <!-- PESTAÑA 7: GUÍA PARA VECINOS Y BUZÓN DE FEEDBACK / AGRADECIMIENTOS -->
+    <section id="seccion-7" class="seccion-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Instructivo Visual Paso a Paso -->
+      <div class="lg:col-span-7 bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-5">
+        <div class="pb-3 border-b">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Manual Rápido Comunitario</span>
+          <h2 class="text-base font-extrabold text-slate-800 mt-0.5">¿Cómo usar la aplicación y subir tus comprobantes?</h2>
+          <p class="text-xs text-slate-500 mt-1">Sigue estos pasos sencillos desde tu teléfono o computadora.</p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-2">
+            <h3 class="text-xs font-extrabold text-emerald-800 uppercase flex items-center gap-2">
+              <span class="bg-emerald-700 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px]">1</span>
+              Pestaña 1. Registro (Censo de Vecinos y Cilindros)
+            </h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-5">
+              <li><strong>Cédula:</strong> escribe solo números sin puntos ni letras (Ej: <code class="bg-white px-1.5 py-0.5 border rounded">8686731</code>) y pulsa la <strong>lupa</strong> para verificar si ya estás registrado.</li>
+              <li><strong>Nombre y Apellido / Negocio:</strong> indica el titular de la vivienda o comercio.</li>
+              <li><strong>Teléfono (WhatsApp):</strong> escribe 11 dígitos comenzando con <strong>cero (0)</strong> (Ej: <code class="bg-white px-1.5 py-0.5 border rounded">04124519810</code>). Evita poner la letra <strong>O</strong>.</li>
+              <li><strong>Bombonas del Vecino:</strong> selecciona tamaño (<strong>10kg</strong>, <strong>18kg</strong> o <strong>43kg</strong>) y coloca el serial o <code class="bg-white px-1.5 py-0.5 border rounded">S/N</code> si no se lee. Pulsa <strong>+ Agregar otra</strong> si tienes varias.</li>
+            </ul>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-2">
+            <h3 class="text-xs font-extrabold text-emerald-800 uppercase flex items-center gap-2">
+              <span class="bg-emerald-700 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px]">2</span>
+              Pestaña 3. Pagos & Propinas (Reporte de Jornada)
+            </h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-5">
+              <li><strong>Busca tu cédula:</strong> escríbela y pulsa la <strong>lupa</strong>; aparecerá tu nombre y la lista de tus bombonas registradas.</li>
+              <li><strong>Adiciona tus cilindros:</strong> elige la bombona y pulsa <strong>+ Adicionar</strong>. Repite si pagas varias juntas.</li>
+              <li><strong>Propina / Logística:</strong> campo opcional si deseas aportar en Bs. para la logística del sector.</li>
+              <li><strong>Métodos de pago:</strong> indica cuánto pagaste por Pago Móvil y/o Efectivo, selecciona el <strong>Banco Emisor</strong> y escribe el <strong>Nº de Referencia</strong>.</li>
+              <li><strong>Pago de un tercero:</strong> llénalo solo si la transferencia salió desde la cuenta de un familiar o vecino.</li>
+            </ul>
+          </div>
+
+          <div class="border border-amber-200 rounded-xl p-4 bg-amber-50/60 space-y-2">
+            <h3 class="text-xs font-extrabold text-amber-900 uppercase flex items-center gap-2">
+              <span class="bg-amber-600 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px]">3</span>
+              ¿Qué foto o capture debes subir?
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+              <div class="bg-white border border-emerald-200 rounded-lg p-3 space-y-1">
+                <div class="font-bold text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i> Capture válido</div>
+                <p class="text-slate-600">Captura nítida o foto enfocada donde se distingan claramente el <strong>monto exacto</strong>, <strong>fecha</strong>, <strong>banco</strong> y <strong>número de referencia</strong>.</p>
+              </div>
+              <div class="bg-white border border-red-200 rounded-lg p-3 space-y-1">
+                <div class="font-bold text-red-700"><i class="fa-solid fa-circle-xmark mr-1"></i> Evitar</div>
+                <p class="text-slate-600">Fotos borrosas, recortadas, con reflejo de flash sobre los números o comprobantes de operativos anteriores.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buzón de Feedback, Sugerencias y Agradecimientos -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+          <div class="pb-2 border-b">
+            <h2 class="text-sm font-bold text-slate-700 uppercase flex items-center gap-2">
+              <i class="fa-solid fa-heart text-emerald-600"></i> Buzón Comunitario y Aportes al Creador
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Deja tus sugerencias, reportes de mejora o palabras de agradecimiento por esta herramienta comunitaria desarrollada por <strong>Jorge von der Brelje</strong>.
+            </p>
+          </div>
+
+          <form id="formFeedbackVecinal" onsubmit="enviarFeedbackVecinal(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Tu Nombre / Alias</label>
+                <input type="text" id="fb-nombre" placeholder="Ej: Familia Rodríguez" class="w-full p-2 border rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none" required>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Tipo de Mensaje</label>
+                <select id="fb-tipo" class="w-full p-2 border rounded-lg text-xs bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                  <option value="Agradecimiento">Agradecimiento al creador</option>
+                  <option value="Sugerencia / Mejora">Sugerencia / Idea de mejora</option>
+                  <option value="Reporte Técnico">Reporte de falla / duda</option>
+                  <option value="Aporte Comunitario">Aporte / Colaboración</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Mensaje para la comunidad / desarrollador</label>
+              <textarea id="fb-mensaje" rows="3" placeholder="Escribe aquí tu comentario, sugerencia o mensaje de apoyo..." class="w-full p-2.5 border rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none" required></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-lg text-xs transition shadow-sm">
+                <i class="fa-solid fa-paper-plane mr-1"></i> Publicar en Mural
+              </button>
+              <button type="button" onclick="enviarFeedbackWhatsAppCreador()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-3 rounded-lg text-xs transition">
+                <i class="fa-brands fa-whatsapp mr-1"></i> Enviar directo por WS
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-3">
+          <div class="flex justify-between items-center pb-2 border-b">
+            <h3 class="text-xs font-bold text-slate-700 uppercase">Mural de Comentarios y Agradecimientos</h3>
+            <span id="contador-feedback-badge" class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold">0 mensajes</span>
+          </div>
+          <div id="lista-feedback-vecinal" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+            <div class="text-xs text-slate-400 italic">Aún no hay mensajes publicados. ¡Sé el primero en dejar tu aporte!</div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- MODAL DE CAMBIO DE ROL / CLAVE -->
@@ -823,7 +950,7 @@
     </div>
   </div>
 
-<!-- MODAL DE CAMBIO DE CLAVE (SOLO ADMIN / OPERADOR) -->
+  <!-- MODAL DE CAMBIO DE CLAVE (SOLO ADMIN / OPERADOR) -->
   <div id="modalCambiarClave" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
     <div class="bg-white rounded-xl p-6 w-full max-w-md shadow-2xl space-y-3">
       <h3 class="text-lg font-bold text-gray-800">Cambiar Clave de Acceso</h3>
@@ -879,7 +1006,20 @@
     let averiasPatioGas = JSON.parse(localStorage.getItem('averiasPatioGas')) || [];
     let bombonasPagadasVecinoPatio = [];
     let entregasPatioGas = JSON.parse(localStorage.getItem('entregasPatioGas')) || [];
+    let feedbacksVecinosGas = JSON.parse(localStorage.getItem('feedbacksVecinosGas')) || [];
     let captureComprimidoBlob = null;
+
+    function limpiarTelefonoInput(raw) {
+      return String(raw || '').trim().replace(/[Oo]/g, '0');
+    }
+
+    function escaparHtmlTexto(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function setEstadoSync(texto, ok = true) {
       const el = document.getElementById('estado-sync-sb');
@@ -913,6 +1053,7 @@
       renderizarTablaAverias();
       renderizarTablaEntregas();
       renderizarResumenPdvsa();
+      renderizarFeedbackVecinal();
       refrescarResumenPagoMixto();
     }
 
@@ -925,7 +1066,8 @@
           cargarCampanasDesdeSupabase(),
           cargarPagosDesdeSupabase(),
           cargarAveriasDesdeSupabase(),
-          cargarEntregasDesdeSupabase()
+          cargarEntregasDesdeSupabase(),
+          cargarFeedbacksDesdeSupabase()
         ]);
         renderizarTodoLocal();
         setEstadoSync("● Sincronizado Supabase", true);
@@ -937,53 +1079,53 @@
 
     // --- CARGA DESDE SUPABASE ---
     async function cargarVecinosDesdeSupabase() {
-  const [resVecinos, resCilindros] = await Promise.all([
-    sbClient.from('vecinos_gas').select('*').order('nombre_apellido', { ascending: true }),
-    sbClient.from('cilindros_vecinos_gas').select('*').order('created_at', { ascending: true })
-  ]);
+      const [resVecinos, resCilindros] = await Promise.all([
+        sbClient.from('vecinos_gas').select('*').order('nombre_apellido', { ascending: true }),
+        sbClient.from('cilindros_vecinos_gas').select('*').order('created_at', { ascending: true })
+      ]);
 
-  if (resVecinos.error || !Array.isArray(resVecinos.data)) return;
+      if (resVecinos.error || !Array.isArray(resVecinos.data)) return;
 
-  const cilindrosPorCedula = new Map();
-  if (!resCilindros.error && Array.isArray(resCilindros.data)) {
-    resCilindros.data.forEach(c => {
-      const ced = String(c.cedula || '').trim();
-      if (!ced) return;
-      if (!cilindrosPorCedula.has(ced)) cilindrosPorCedula.set(ced, []);
-      cilindrosPorCedula.get(ced).push({
-        tamano: c.bombona_tamano || 'Peq (10kg)',
-        serial: c.numero_bombona || 'S/N'
-      });
-    });
-  }
+      const cilindrosPorCedula = new Map();
+      if (!resCilindros.error && Array.isArray(resCilindros.data)) {
+        resCilindros.data.forEach(c => {
+          const ced = String(c.cedula || '').trim();
+          if (!ced) return;
+          if (!cilindrosPorCedula.has(ced)) cilindrosPorCedula.set(ced, []);
+          cilindrosPorCedula.get(ced).push({
+            tamano: c.bombona_tamano || 'Peq (10kg)',
+            serial: c.numero_bombona || 'S/N'
+          });
+        });
+      }
 
-  const lista = resVecinos.data
-    .map(row => {
-      const ced = String(row.cedula || '').trim();
-      if (!ced) return null;
-      const bombonasDetalle = cilindrosPorCedula.get(ced) || [
-        {
-          tamano: row.bombona_tamano || 'Peq (10kg)',
-          serial: row.numero_bombona || 'S/N'
-        }
-      ];
-      return {
-        cedula: ced,
-        nombre: row.nombre_apellido || '',
-        telefono: row.telefono || '',
-        tipo: row.tipo_registro || 'Residente Sector',
-        bombonasDetalle,
-        bombonasTexto: bombonasDetalle.map(b => `${b.tamano} [${b.serial}]`).join(', ')
-      };
-    })
-    .filter(Boolean);
+      const lista = resVecinos.data
+        .map(row => {
+          const ced = String(row.cedula || '').trim();
+          if (!ced) return null;
+          const bombonasDetalle = cilindrosPorCedula.get(ced) || [
+            {
+              tamano: row.bombona_tamano || 'Peq (10kg)',
+              serial: row.numero_bombona || 'S/N'
+            }
+          ];
+          return {
+            cedula: ced,
+            nombre: row.nombre_apellido || '',
+            telefono: limpiarTelefonoInput(row.telefono || ''),
+            tipo: row.tipo_registro || 'Residente Sector',
+            bombonasDetalle,
+            bombonasTexto: bombonasDetalle.map(b => `${b.tamano} [${b.serial}]`).join(', ')
+          };
+        })
+        .filter(Boolean);
 
-  if (lista.length > 0) {
-    registrosGas = lista;
-    localStorage.setItem('registrosGas', JSON.stringify(registrosGas));
-    renderizarTabla();
-  }
-}
+      if (lista.length > 0) {
+        registrosGas = lista;
+        localStorage.setItem('registrosGas', JSON.stringify(registrosGas));
+        renderizarTabla();
+      }
+    }
 
     async function cargarCampanasDesdeSupabase() {
       const { data, error } = await sbClient.from('campanas_gas').select('*').order('fecha', { ascending: false });
@@ -1017,7 +1159,7 @@
             campanaId: row.campana_id,
             cedula: row.cedula,
             nombre: row.nombre_apellido,
-            telefono: row.telefono || '',
+            telefono: limpiarTelefonoInput(row.telefono || ''),
             bombonas: [],
             subtotalBombonas: 0,
             propina: Number(row.propina) || 0,
@@ -1053,13 +1195,13 @@
     async function cargarAveriasDesdeSupabase() {
       const { data, error } = await sbClient.from('averias_patio_gas').select('*').order('fecha', { ascending: false });
       if (error || !Array.isArray(data)) return;
-        averiasPatioGas = data.map(a => ({
+      averiasPatioGas = data.map(a => ({
         id: a.id_averia,
         campanaId: a.campana_id,
         cedula: a.cedula || '',
         nombre: a.nombre || '',
         numeroBombona: a.numero_bombona || 'S/N',
-        telefono: a.telefono || '',
+        telefono: limpiarTelefonoInput(a.telefono || ''),
         tamano: a.tamano || '',
         recibidaEnPatio: a.recibida_en_patio !== false,
         esAveria: Boolean(a.es_averia),
@@ -1073,16 +1215,15 @@
         registradoPor: a.registrado_por || '',
         fecha: a.fecha ? new Date(a.fecha).toLocaleString('es-VE') : ''
       }));
-   const vistas = new Set();
-   averiasPatioGas = averiasPatioGas.filter((item) => {
-    const serial = String(item.numeroBombona || '').trim().toUpperCase();
-    if (!serial || serial === 'S/N') return true;
-    const clave = `${String(item.campanaId || '').trim()}|${String(item.cedula || '').trim()}|${serial}`;
-    if (vistas.has(clave)) return false;
-    vistas.add(clave);
-    return true;
-  });
-
+      const vistas = new Set();
+      averiasPatioGas = averiasPatioGas.filter((item) => {
+        const serial = String(item.numeroBombona || '').trim().toUpperCase();
+        if (!serial || serial === 'S/N') return true;
+        const clave = `${String(item.campanaId || '').trim()}|${String(item.cedula || '').trim()}|${serial}`;
+        if (vistas.has(clave)) return false;
+        vistas.add(clave);
+        return true;
+      });
       localStorage.setItem('averiasPatioGas', JSON.stringify(averiasPatioGas));
     }
 
@@ -1095,7 +1236,7 @@
         campanaId: e.campana_id,
         cedula: e.cedula || '',
         nombre: e.vecino || '',
-        telefono: e.telefono || '',
+        telefono: limpiarTelefonoInput(e.telefono || ''),
         numeroBombona: e.serial_bombona || 'S/N',
         tamano: e.tamano || '',
         estadoEntrega: e.estatus || 'ENTREGADA',
@@ -1104,6 +1245,27 @@
         fechaEntrega: e.fecha_entrega ? new Date(e.fecha_entrega).toLocaleString('es-VE') : ''
       }));
       localStorage.setItem('entregasPatioGas', JSON.stringify(entregasPatioGas));
+    }
+
+    async function cargarFeedbacksDesdeSupabase() {
+      try {
+        const { data, error } = await sbClient
+          .from('feedback_vecinos_gas')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (!error && Array.isArray(data)) {
+          feedbacksVecinosGas = data.map(f => ({
+            id: f.id || `FB-${Date.now()}`,
+            nombre: f.nombre || 'Vecino',
+            tipo: f.tipo || 'Agradecimiento',
+            mensaje: f.mensaje || '',
+            fecha: f.created_at ? new Date(f.created_at).toLocaleString('es-VE') : ''
+          }));
+          localStorage.setItem('feedbacksVecinosGas', JSON.stringify(feedbacksVecinosGas));
+        }
+      } catch (_) {
+        // Si la tabla opcional no existe aún en Supabase, opera sin fallar con localStorage
+      }
     }
 
     // --- COMPRESIÓN PREVIA DE CAPTURE Y SUBIDA A STORAGE ---
@@ -1140,7 +1302,7 @@
 
       if (!input || !input.files || !input.files[0]) {
         if (imgEl) imgEl.classList.add('hidden');
-        if (infoEl) infoEl.textContent = "Se comprime automáticamente antes de subir a Supabase Storage (captures-gas).";
+        if (infoEl) infoEl.textContent = "Sube capture o foto nítida donde se vean monto, fecha, banco y referencia.";
         return;
       }
 
@@ -1192,11 +1354,11 @@
     // --- NAVEGACIÓN Y ROL ---
     function cambiarPestaña(num) {
       const rol = localStorage.getItem("gas_rol") || "VECINO";
-      if (rol === "VECINO" && ![1, 3].includes(num)) {
-        alert("Acceso restringido. Su rol actual solo permite ver las pestañas 1 y 3.");
+      if (rol === "VECINO" && ![1, 3, 7].includes(num)) {
+        alert("Acceso restringido. Su rol actual solo permite ver las pestañas 1, 3 y 7.");
         return;
       }
-      if (rol === "OPERADOR" && ![1, 3, 4, 5].includes(num)) {
+      if (rol === "OPERADOR" && ![1, 3, 4, 5, 7].includes(num)) {
         alert("Acceso restringido para operarios en esta pestaña.");
         return;
       }
@@ -1209,6 +1371,7 @@
       if (botonesTab[num - 1]) {
         botonesTab[num - 1].className = "tab-btn px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-700 text-white flex items-center gap-2 whitespace-nowrap shadow-sm";
       }
+      if (num === 7) renderizarFeedbackVecinal();
       if (num === 6) renderizarResumenPdvsa();
       if (num === 5) renderizarTablaEntregas();
       if (num === 4) renderizarTablaAverias();
@@ -1284,9 +1447,9 @@
         if (rol === "ADMIN") {
           tab.style.display = "flex";
         } else if (rol === "OPERADOR") {
-          tab.style.display = [1, 3, 4, 5].includes(numTab) ? "flex" : "none";
+          tab.style.display = [1, 3, 4, 5, 7].includes(numTab) ? "flex" : "none";
         } else {
-          tab.style.display = [1, 3].includes(numTab) ? "flex" : "none";
+          tab.style.display = [1, 3, 7].includes(numTab) ? "flex" : "none";
         }
       });
     }
@@ -1408,7 +1571,7 @@
 
       if (encontrado) {
         document.getElementById('reg-nombre').value = encontrado.nombre;
-        document.getElementById('reg-telefono').value = encontrado.telefono;
+        document.getElementById('reg-telefono').value = limpiarTelefonoInput(encontrado.telefono);
         document.getElementById('reg-tipo').value = encontrado.tipo || 'Residente Sector';
         document.getElementById('aviso-existente').classList.remove('hidden');
         if (encontrado.bombonasDetalle && encontrado.bombonasDetalle.length > 0) {
@@ -1427,12 +1590,17 @@
     async function guardarRegistro() {
       const cedula = document.getElementById('reg-cedula').value.trim();
       const nombre = document.getElementById('reg-nombre').value.trim();
-      const telefono = document.getElementById('reg-telefono').value.trim();
+      const telefonoRaw = document.getElementById('reg-telefono').value.trim();
+      const telefono = limpiarTelefonoInput(telefonoRaw);
       const tipo = document.getElementById('reg-tipo').value;
 
       if (!cedula || !nombre) {
         alert("La cédula y el nombre son obligatorios.");
         return;
+      }
+
+      if (/[Oo]/.test(telefonoRaw)) {
+        document.getElementById('reg-telefono').value = telefono;
       }
 
       const filas = document.querySelectorAll('#contenedor-bombonas > div');
@@ -1467,55 +1635,55 @@
       renderizarTabla();
       let sincronizadoSB = false;
       if (sbClient) {
-    try {
-      const { error: errVecino } = await sbClient
-        .from('vecinos_gas')
-        .upsert(
-        {
-          cedula,
-          nombre_apellido: nombre,
-          telefono,
-          tipo_registro: tipo,
-          bombona_tamano: bombonasDetalle[0]?.tamano || 'Peq (10kg)',
-          actualizado_por: localStorage.getItem('gas_usuario') || 'Jorge'
-        },
-          { onConflict: 'cedula' }
-        );
-      if (errVecino) throw errVecino;
+        try {
+          const { error: errVecino } = await sbClient
+            .from('vecinos_gas')
+            .upsert(
+              {
+                cedula,
+                nombre_apellido: nombre,
+                telefono,
+                tipo_registro: tipo,
+                bombona_tamano: bombonasDetalle[0]?.tamano || 'Peq (10kg)',
+                actualizado_por: localStorage.getItem('gas_usuario') || 'Jorge'
+              },
+              { onConflict: 'cedula' }
+            );
+          if (errVecino) throw errVecino;
 
-      const { error: errDelCil } = await sbClient
-        .from('cilindros_vecinos_gas')
-        .delete()
-        .eq('cedula', cedula);
-      if (errDelCil) throw errDelCil;
+          const { error: errDelCil } = await sbClient
+            .from('cilindros_vecinos_gas')
+            .delete()
+            .eq('cedula', cedula);
+          if (errDelCil) throw errDelCil;
 
-      const filasCilindros = bombonasDetalle.map(b => ({
-        cedula,
-        numero_bombona: String(b.serial || 'S/N').trim().toUpperCase() || 'S/N',
-        bombona_tamano: b.tamano || 'Peq (10kg)'
-      }));
+          const filasCilindros = bombonasDetalle.map(b => ({
+            cedula,
+            numero_bombona: String(b.serial || 'S/N').trim().toUpperCase() || 'S/N',
+            bombona_tamano: b.tamano || 'Peq (10kg)'
+          }));
 
-      if (filasCilindros.length > 0) {
-        const { error: errInsCil } = await sbClient
-          .from('cilindros_vecinos_gas')
-          . insert(filasCilindros);
-        if (errInsCil) throw errInsCil;
+          if (filasCilindros.length > 0) {
+            const { error: errInsCil } = await sbClient
+              .from('cilindros_vecinos_gas')
+              .insert(filasCilindros);
+            if (errInsCil) throw errInsCil;
+          }
+
+          setEstadoSync("● Sincronizado Supabase", true);
+          sincronizadoSB = true;
+        } catch (e) {
+          console.error("Error guardando vecino/cilindros en Supabase:", e);
+          setEstadoSync("! Guardado local (revisar SB)", false);
+        }
       }
 
-      setEstadoSync("• Sincronizado Supabase", true);
-      sincronizadoSB = true;
-    } catch (e) {
-      console.error("Error guardando vecino/cilindros en Supabase:", e);
-      setEstadoSync("! Guardado local (revisar SB)", false);
-    }
-  }
-
       limpiarFormulario();
-         if (sincronizadoSB) {
-            alert("¡Registro guardado y sincronizado!");
-          } else {
-          alert("Guardado localmente. Revisa el estado de sincronización con Supabase.");
-        }
+      if (sincronizadoSB) {
+        alert("¡Registro guardado y sincronizado!");
+      } else {
+        alert("Guardado localmente. Revisa el estado de sincronización con Supabase.");
+      }
     }
 
     function limpiarFormulario() {
@@ -1537,12 +1705,13 @@
         return;
       }
       registrosGas.forEach((r, idx) => {
+        const telLimpio = limpiarTelefonoInput(r.telefono || '');
         const tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50 border-b";
         tr.innerHTML = `
           <td class="p-3 font-bold text-slate-700">${r.cedula}</td>
           <td class="p-3">${r.nombre}<br><span class="text-[10px] text-slate-400">${r.tipo || ''}</span></td>
-          <td class="p-3">${r.telefono || ''}</td>
+          <td class="p-3 font-mono">${telLimpio}</td>
           <td class="p-3 font-mono text-emerald-800">${r.bombonasTexto || ''}</td>
           <td class="p-3 text-center flex justify-center gap-2">
             <button type="button" onclick="cargarParaEditar('${r.cedula}')" class="bg-amber-100 text-amber-700 px-2 py-1 rounded hover:bg-amber-200" title="Editar">✏️</button>
@@ -1620,7 +1789,7 @@
       const esEdicionExistente = campanasGas.some(c => String(c.id) === String(idInput));
       const campanaAbierta = campanasGas.find(c => (c.estado || c.ESTADO) === "ACTIVA");
       if (!esEdicionExistente && campanaAbierta) {
-        alert(`⚠️ Ya existe una operativo abierto: "${campanaAbierta.nombre}". Culmínala antes de crear otra.`);
+        alert(`⚠️ Ya existe un operativo abierto: "${campanaAbierta.nombre}". Culmínala antes de crear otra.`);
         return;
       }
 
@@ -1684,7 +1853,7 @@
     async function culminarCampana(id) {
       const rol = localStorage.getItem("gas_rol") || "VECINO";
       if (rol !== "ADMIN") {
-        alert("Solo un Administrador puede culminar una operativo.");
+        alert("Solo un Administrador puede culminar un operativo.");
         return;
       }
       const camp = campanasGas.find(c => String(c.id) === String(id));
@@ -1818,7 +1987,9 @@
     }
 
     function obtenerPrecioBombonaEnCampana(tamanoTexto) {
-      const campanaId = document.getElementById("pago-campana-select")?.value || "";
+      const campanaId = document.getElementById("pago-campana-select")?.value
+        || document.getElementById("resumen-campana-select")?.value
+        || "";
       const campana = campanasGas.find(c => String(c.id) === String(campanaId))
         || campanasGas.find(c => c.estado === "ACTIVA")
         || campanasGas[0];
@@ -1929,40 +2100,38 @@
       }
     }
 
+    function confirmarDesglosePagoMixto() {
+      const subtotal = bombonasSeleccionadasPago.reduce((acc, b) => acc + (Number(b.precio) || 0), 0);
+      const propina = Math.max(leerNumeroInput("pago-propina"), 0);
+      const total = Number((subtotal + propina).toFixed(2));
 
-    
-  function confirmarDesglosePagoMixto() {
-  const subtotal = bombonasSeleccionadasPago.reduce((acc, b) => acc + (Number(b.precio) || 0), 0);
-  const propina = Math.max(leerNumeroInput("pago-propina"), 0);
-  const total = Number((subtotal + propina).toFixed(2));
+      if (!bombonasSeleccionadasPago.length) {
+        alert("Agrega al menos una bombona antes de registrar el pago.");
+        return false;
+      }
 
-  if (!bombonasSeleccionadasPago.length) {
-    alert("Agrega al menos una bombona antes de registrar el pago.");
-    return false;
-  }
+      const inputPM = document.getElementById("pago-monto-pm");
+      const inputEf = document.getElementById("pago-monto-ef");
+      let pm = Math.max(leerNumeroInput("pago-monto-pm"), 0);
+      let ef = Math.max(leerNumeroInput("pago-monto-ef"), 0);
 
-  const inputPM = document.getElementById("pago-monto-pm");
-  const inputEf = document.getElementById("pago-monto-ef");
-  let pm = Math.max(leerNumeroInput("pago-monto-pm"), 0);
-  let ef = Math.max(leerNumeroInput("pago-monto-ef"), 0);
+      if (pm === 0 && ef === 0) {
+        pm = total;
+        ef = 0;
+      } else if (Math.abs((pm + ef) - total) > 0.01) {
+        ef = Math.max(Number((total - pm).toFixed(2)), 0);
+      }
 
-  if (pm === 0 && ef === 0) {
-    pm = total;
-    ef = 0;
-  } else if (Math.abs((pm + ef) - total) > 0.01) {
-    ef = Math.max(Number((total - pm).toFixed(2)), 0);
-  }
+      inputPM.value = pm.toFixed(2);
+      inputEf.value = ef.toFixed(2);
 
-  inputPM.value = pm.toFixed(2);
-  inputEf.value = ef.toFixed(2);
-
-  const estadoEl = document.getElementById("estado-confirmacion-pago");
-  if (estadoEl) {
-    estadoEl.classList.remove("hidden");
-    estadoEl.textContent = `✓ Cuadrado: Total Bs. ${total.toFixed(2)} (Pago Móvil: Bs. ${pm.toFixed(2)} | Efectivo: Bs. ${ef.toFixed(2)})`;
-  }
-  return true;
-}
+      const estadoEl = document.getElementById("estado-confirmacion-pago");
+      if (estadoEl) {
+        estadoEl.classList.remove("hidden");
+        estadoEl.textContent = `✓ Cuadrado: Total Bs. ${total.toFixed(2)} (Pago Móvil: Bs. ${pm.toFixed(2)} | Efectivo: Bs. ${ef.toFixed(2)})`;
+      }
+      return true;
+    }
 
     function leerNumeroInput(id) {
       const el = document.getElementById(id);
@@ -1997,7 +2166,7 @@
       document.getElementById("pago-monto-ef").value = "0.00";
       document.getElementById("pago-capture").value = "";
       document.getElementById("preview-capture-img").classList.add("hidden");
-      document.getElementById("info-compresion-capture").textContent = "Se comprime automáticamente antes de subir a Supabase Storage (captures-gas).";
+      document.getElementById("info-compresion-capture").textContent = "Sube capture o foto nítida donde se vean monto, fecha, banco y referencia.";
       document.getElementById("pago-banco").value = "";
       document.getElementById("pago-referencia").value = "";
       document.getElementById("tercero-nombre").value = "";
@@ -2077,7 +2246,7 @@
         }
 
         const vecinoObj = registrosGas.find(r => String(r.cedula).trim() === cedula);
-        const telefonoVecino = vecinoObj?.telefono || '';
+        const telefonoVecino = limpiarTelefonoInput(vecinoObj?.telefono || '');
         const lotePago = `LOTE-${Date.now()}`;
         const usuarioActual = localStorage.getItem('gas_usuario') || 'Vecino';
 
@@ -2185,7 +2354,7 @@
 
       pagosFiltrados.forEach((p, idx) => {
         const refTexto = p.referencia ? `${p.referencia} (${p.banco || 'N/A'})` : 'Efectivo';
-      const montoMostrar = Number(p.totalPagar ?? p.total ?? p.monto ?? (Number(p.pm || 0) + Number(p.ef || 0)) ?? 0).toFixed(2);
+        const montoMostrar = Number(p.totalPagar ?? p.total ?? p.monto ?? (Number(p.pm || 0) + Number(p.ef || 0)) ?? 0).toFixed(2);
         const bombonasTexto = Array.isArray(p.bombonas) && p.bombonas.length
           ? p.bombonas.map(b => `N° ${b.numero} (${b.tamano})`).join(' · ')
           : 'Bombona';
@@ -2391,7 +2560,7 @@
 
       const regLocal = registrosGas.find(r => String(r.cedula).trim() === cedulaBuscada);
       let nombreVecino = regLocal?.nombre || '';
-      let telefonoVecino = regLocal?.telefono || '';
+      let telefonoVecino = limpiarTelefonoInput(regLocal?.telefono || '');
       let pagadas = [];
 
       pagosRegistradosCampana.forEach((p, pIdx) => {
@@ -2501,7 +2670,7 @@
       const campanaId = (document.getElementById('averia-campana-select')?.value || '').trim();
       const cedula = (document.getElementById('averia-cedula')?.value || '').trim();
       const nombre = (document.getElementById('averia-nombre')?.value || '').trim();
-      const telefono = (document.getElementById('averia-telefono')?.value || '').trim();
+      const telefono = limpiarTelefonoInput(document.getElementById('averia-telefono')?.value || '');
       const seleccionadas = bombonasPagadasVecinoPatio.filter(b => b.recibida || b.tieneAveria);
 
       if (!campanaId || !nombre) {
@@ -2524,23 +2693,23 @@
       const averiadas = seleccionadas.filter(b => b.tieneAveria);
 
       const serialesYaEnPatio = new Set(
-    (typeof averiasPatioGas !== 'undefined' ? averiasPatioGas : [])
-      .filter(a => String(a.campanaId || '').trim() === String(campanaId || '').trim() && String(a.cedula || '').trim() === String(cedula || '').trim())
-      .map(a => String(a.numeroBombona || '').trim().toUpperCase())
-      .filter(s => s && s !== 'S/N')
-  );
+        averiasPatioGas
+          .filter(a => String(a.campanaId || '').trim() === campanaId && String(a.cedula || '').trim() === cedula)
+          .map(a => String(a.numeroBombona || '').trim().toUpperCase())
+          .filter(s => s && s !== 'S/N')
+      );
 
-    const seleccionadasSinDup = seleccionadas.filter((b) => {
-    const serial = String(b.numero || '').trim().toUpperCase();
-    if (!serial || serial === 'S/N') return true;
-    if (serialesYaEnPatio.has(serial)) return false;
-    serialesYaEnPatio.add(serial);
-    return true;
-  });
+      const seleccionadasSinDup = seleccionadas.filter((b) => {
+        const serial = String(b.numero || '').trim().toUpperCase();
+        if (!serial || serial === 'S/N') return true;
+        if (serialesYaEnPatio.has(serial)) return false;
+        serialesYaEnPatio.add(serial);
+        return true;
+      });
 
       const nuevos = seleccionadasSinDup.map((b, i) => {
-      const esAv = Boolean(b.tieneAveria);
-      const montoItem = esAv
+        const esAv = Boolean(b.tieneAveria);
+        const montoItem = esAv
           ? (averiadas.length === 1 && montoManualAveria > 0 ? montoManualAveria : (Number(b.precio) || 0))
           : 0;
         return {
@@ -2626,10 +2795,10 @@
     }
 
     function obtenerTelefonoVecino(obj) {
-      let tel = String(obj?.telefono || '').trim();
+      let tel = limpiarTelefonoInput(obj?.telefono || '');
       if (!tel && obj?.cedula) {
         const reg = registrosGas.find(r => String(r.cedula).trim() === String(obj.cedula).trim());
-        if (reg) tel = String(reg.telefono || '').trim();
+        if (reg) tel = limpiarTelefonoInput(reg.telefono || '');
       }
       let digits = tel.replace(/\D/g, '');
       if (!digits) return '';
@@ -2695,14 +2864,14 @@
         lista = lista.filter(a => [a.numeroBombona, a.tamano, a.cedula, a.nombre, a.motivo, a.observacion].some(v => String(v || '').toLowerCase().includes(filtro)));
       }
       const vistosTabla = new Set();
-    lista = lista.filter((a) => {
-    const serial = String(a.numeroBombona || '').trim().toUpperCase();
-    if (!serial || serial === 'S/N') return true;
-    const clave = `${String(a.campanaId || '').trim()}|${String(a.cedula || '').trim()}|${serial}`;
-    if (vistosTabla.has(clave)) return false;
-    vistosTabla.add(clave);
-    return true;
-  });
+      lista = lista.filter((a) => {
+        const serial = String(a.numeroBombona || '').trim().toUpperCase();
+        if (!serial || serial === 'S/N') return true;
+        const clave = `${String(a.campanaId || '').trim()}|${String(a.cedula || '').trim()}|${serial}`;
+        if (vistosTabla.has(clave)) return false;
+        vistosTabla.add(clave);
+        return true;
+      });
       const conMonto = lista.filter(a => a.esAveria || Number(a.montoDevuelto) > 0);
       const totDev = conMonto.filter(a => a.estadoReembolso === 'PAGO_DEVUELTO').reduce((acc, a) => acc + (Number(a.montoDevuelto) || 0), 0);
       const totPend = conMonto.filter(a => a.estadoReembolso !== 'PAGO_DEVUELTO').reduce((acc, a) => acc + (Number(a.montoDevuelto) || 0), 0);
@@ -2724,7 +2893,7 @@
           ? `<strong class="text-slate-800">Bs. ${Number(a.montoDevuelto || 0).toFixed(2)}</strong>
              <div class="text-[10px] text-slate-500">${a.metodoDevolucion || 'Efectivo'}</div>
              <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold ${esDev ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${esDev ? 'PAGO DEVUELTO' : 'PENDIENTE DEVOLUCIÓN'}</span>`
-          : `<span class="inline-block bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-[10px]">RECIBIDA · x ENVIAR A PLANTA</span>`;
+          : `<span class="inline-block bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-[10px]">RECIBIDA · ENVIAR A PLANTA</span>`;
 
         const accionesHtml = esAv
           ? (esDev
@@ -2736,7 +2905,7 @@
         tr.className = 'hover:bg-slate-50 border-b';
         tr.innerHTML = `
           <td class="p-2.5 font-mono"><strong>N° ${a.numeroBombona}</strong><br><span class="text-[11px] text-amber-700 font-semibold">${a.tamano}</span></td>
-          <td class="p-2.5"><span class="font-semibold">${a.nombre}</span><br><span class="text-[11px] text-slate-500">CI: ${a.cedula || '—'} · ${a.telefono || ''}</span></td>
+          <td class="p-2.5"><span class="font-semibold">${a.nombre}</span><br><span class="text-[11px] text-slate-500">CI: ${a.cedula || '—'} · ${limpiarTelefonoInput(a.telefono || '')}</span></td>
           <td class="p-2.5">${a.motivo || ''}${a.observacion ? `<br><span class="text-[11px] text-slate-500">${a.observacion}</span>` : ''}</td>
           <td class="p-2.5">${reembolsoHtml}</td>
           <td class="p-2.5 text-center">${accionesHtml}</td>
@@ -2790,34 +2959,30 @@
       const rol = localStorage.getItem('gas_rol') || 'VECINO';
       const idEntrega = `ENT-${Date.now()}`;
       const nuevo = {
-
-
-
         id: idEntrega,
         idRecepcion: String(item.id),
         campanaId: item.campanaId || campanaId,
         cedula: item.cedula || '',
         nombre: item.nombre || '',
-        telefono: item.telefono || obtenerTelefonoVecino(item) || '',
+        telefono: limpiarTelefonoInput(item.telefono || obtenerTelefonoVecino(item) || ''),
         numeroBombona: item.numeroBombona || 'S/N',
         tamano: item.tamano || 'Gde (43kg)',
         estadoEntrega: 'ENTREGADA',
         notaRetiro: nota,
         entregadoPor: `${usuario} (${rol})`,
         fechaEntrega: new Date().toLocaleString('es-VE')
-};
-        window.ultimoDespachoEntrega = {
+      };
+
+      window.ultimoDespachoEntrega = {
         campanaId: nuevo.campanaId,
         idRecepcion: nuevo.idRecepcion,
         nota: nuevo.notaRetiro
-    };
+      };
 
-  const infoWs = document.getElementById('info-ws-ultimo-despacho');
-  if (infoWs) {
-    infoWs.textContent = `Última entrega: Bombona N° ${nuevo.numeroBombona} (${nuevo.tamano}) · ${nuevo.nombre} · Tel: ${nuevo.telefono || 'Sin tel'}`;
-  }
-
-
+      const infoWs = document.getElementById('info-ws-ultimo-despacho');
+      if (infoWs) {
+        infoWs.textContent = `Última entrega: Bombona N° ${nuevo.numeroBombona} (${nuevo.tamano}) · ${nuevo.nombre} · Tel: ${nuevo.telefono || 'Sin tel'}`;
+      }
 
       entregasPatioGas = [nuevo, ...entregasPatioGas.filter(e => String(e.idRecepcion) !== String(item.id))];
       localStorage.setItem('entregasPatioGas', JSON.stringify(entregasPatioGas));
@@ -2872,61 +3037,54 @@
       window.open(tel ? `https://wa.me/${tel}?text=${encodeURIComponent(texto)}` : `https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
     }
 
-function normalizarTelefonoWs(telRaw) {
-  const d = String(telRaw || '').replace(/\D+/g, '');
-  if (!d) return '';
-  if (d.startsWith('58') && d.length >= 12) return d;
-  if (d.startsWith('0') && d.length === 11) return '58' + d.slice(1);
-  if (d.length === 10) return '58' + d;
-  return d;
-}
+    function normalizarTelefonoWs(telRaw) {
+      const d = limpiarTelefonoInput(telRaw).replace(/\D+/g, '');
+      if (!d) return '';
+      if (d.startsWith('58') && d.length >= 12) return d;
+      if (d.startsWith('0') && d.length === 11) return '58' + d.slice(1);
+      if (d.length === 10) return '58' + d;
+      return d;
+    }
 
-function enviarComprobanteEntregaWs(destino = 'vecino') {
-  const ultimo = window.ultimoDespachoEntrega;
-  if (!ultimo) {
-    alert('Primero marca una bombona como entregada en 5. Entrega Patio.');
-    return;
-  }
+    function enviarComprobanteEntregaWs(destino = 'vecino') {
+      const ultimo = window.ultimoDespachoEntrega;
+      if (!ultimo) {
+        alert('Primero marca una bombona como entregada en 5. Entrega Patio.');
+        return;
+      }
 
-  const items = typeof obtenerItemsAptosEntrega === 'function'
-    ? obtenerItemsAptosEntrega(ultimo.campanaId)
-    : (typeof averiasPatioGas !== 'undefined' ? averiasPatioGas : []);
+      const items = obtenerItemsAptosEntrega(ultimo.campanaId);
+      const item = items.find(a => String(a.id) === String(ultimo.idRecepcion))
+        || averiasPatioGas.find(a => String(a.id) === String(ultimo.idRecepcion));
 
-  const item = items.find(a => String(a.id) === String(ultimo.idRecepcion))
-    || (typeof averiasPatioGas !== 'undefined' ? averiasPatioGas.find(a => String(a.id) === String(ultimo.idRecepcion)) : null);
+      if (!item) {
+        alert('No se encontraron los datos del despacho para armar el comprobante.');
+        return;
+      }
 
-  if (!item) {
-    alert('No se encontraron los datos del despacho para armar el comprobante.');
-    return;
-  }
+      const campObj = campanasGas.find(c => String(c.id) === String(ultimo.campanaId));
+      const nombreCamp = campObj?.nombre || ultimo.campanaId || 'Operativo';
 
-  const campObj = typeof campanasGas !== 'undefined'
-    ? campanasGas.find(c => String(c.id) === String(ultimo.campanaId))
-    : null;
-  const nombreCamp = campObj?.nombre || ultimo.campanaId || 'Operativo';
+      const texto = [
+        '*Gas Vecinal Las Mercedes* _(Sector 1, Calle 2, Quebrada de Lele)_',
+        `Comprobante de Entrega · *${nombreCamp}*`,
+        `Vecino: *${item.nombre || ''}*${item.cedula ? ` (CI: ${item.cedula})` : ''}`,
+        `Bombona: *N° ${item.numeroBombona || 'S/N'}* (${item.tamano || ''}) → *ENTREGADA*`,
+        ultimo.nota ? `Observación: ${ultimo.nota}` : null,
+        item.fechaEntrega ? `Fecha/Hora: ${item.fechaEntrega}` : null
+      ].filter(Boolean).join('\n');
 
-  const texto = [
-    '*Gas Vecinal Las Mercedes* _(Sector 1, Calle 2, Quebrada de Lele)_',
-    `Comprobante de Entrega · *${nombreCamp}*`,
-    `Vecino: *${item.nombre || ''}*${item.cedula ? ` (CI: ${item.cedula})` : ''}`,
-    `Bombona: *N° ${item.numeroBombona || 'S/N'}* (${item.tamano || ''}) → *ENTREGADA*`,
-    ultimo.nota ? `Observación: ${ultimo.nota}` : null,
-    item.fechaEntrega ? `Fecha/Hora: ${item.fechaEntrega}` : null
-  ].filter(Boolean).join('\n');
+      const telDestino = destino === 'respaldo'
+        ? '584124519810'
+        : normalizarTelefonoWs(obtenerTelefonoVecino(item) || item.telefono || '');
 
-  const telDestino = destino === 'respaldo'
-    ? '584124519810'
-    : normalizarTelefonoWs(
-        (typeof obtenerTelefonoVecino === 'function' ? obtenerTelefonoVecino(item) : '') || item.telefono || ''
-      );
+      if (!telDestino) {
+        alert('No hay un teléfono válido registrado para este vecino.');
+        return;
+      }
 
-  if (!telDestino) {
-    alert('No hay un teléfono válido registrado para este vecino.');
-    return;
-  }
-
-  window.open(`https://wa.me/${telDestino}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
-}
+      window.open(`https://wa.me/${telDestino}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+    }
 
     function construirTextoAvisoLlegada() {
       const campanaId = (document.getElementById('entrega-campana-select')?.value || '').trim();
@@ -3141,9 +3299,10 @@ function enviarComprobanteEntregaWs(destino = 'vecino') {
 
       document.getElementById('detalle-cuadre-pdvsa').innerHTML = `
         <div class="flex justify-between py-1.5 border-b"><span>Subtotal bombonas pagadas:</span><strong>Bs. ${m.subtotalBombonasPagadas.toFixed(2)}</strong></div>
+        <div class="flex justify-between py-1.5 border-b text-amber-800"><span>Total propinas / logística:</span><strong>+ Bs. ${m.totalPropinas.toFixed(2)}</strong></div>
         <div class="flex justify-between py-1.5 border-b text-red-700"><span>Averías devueltas:</span><strong>- Bs. ${m.montoDevuelto.toFixed(2)}</strong></div>
-        <div class="flex justify-between py-1.5 border-b text-emerald-800 bg-emerald-50/60 px-2 rounded"><span>Neto estimado PDVSA:</span><strong>Bs. ${m.netoPdvsa.toFixed(2)}</strong></div>
-        <div class="flex justify-between py-1.5"><span>Total propinas:</span><strong>Bs. ${m.totalPropinas.toFixed(2)}</strong></div>
+        <div class="flex justify-between py-1.5 border-b text-red-600"><span>Averías pendientes por devolver:</span><strong>Bs. ${m.montoPendienteDev.toFixed(2)}</strong></div>
+        <div class="flex justify-between py-1.5 text-emerald-800 bg-emerald-50/70 px-2 rounded"><span>Neto estimado PDVSA (bombonas):</span><strong>Bs. ${m.netoPdvsa.toFixed(2)}</strong></div>
       `;
 
       setTxt('res-detalle-efectivo-monto', `Bs. ${m.totalEf.toFixed(2)}`);
@@ -3170,14 +3329,28 @@ function enviarComprobanteEntregaWs(destino = 'vecino') {
       const campanaId = (document.getElementById('resumen-campana-select')?.value || '').trim();
       const campObj = campanasGas.find(c => String(c.id) === campanaId);
       const m = calcularMetricasCampana(campanaId);
+      const lineasTamanos = Object.values(m.porTamano).map(f =>
+        `• ${f.label}: Pag ${f.pagadas} | Patio ${f.recibidas} | Av ${f.averias} | Ent ${f.entregadas} (Bs. ${f.monto.toFixed(2)})`
+      );
+      const lineasBancos = Object.values(m.porBancoPM).map(b =>
+        `• ${b.nombre}: ${b.ops} op(s) → Bs. ${b.monto.toFixed(2)}`
+      );
+
       return [
         "📊 *RESUMEN OPERATIVO — GAS VECINAL LAS MERCEDES*",
         "_(Sector 1, Calle 2, Quebrada de Lele)_",
         `Operativo: *${campObj?.nombre || campanaId}*`,
+        "",
+        "*RECAUDACIÓN Y CUADRE*",
         `• *Total Recaudado:* Bs. *${m.totalRecaudado.toFixed(2)}* (PM: ${m.totalPM.toFixed(2)} | Ef: ${m.totalEf.toFixed(2)})`,
+        `• *Propinas / Logística:* Bs. *${m.totalPropinas.toFixed(2)}*`,
+        `• *Averías Devueltas:* - Bs. *${m.montoDevuelto.toFixed(2)}* (Pendiente: Bs. ${m.montoPendienteDev.toFixed(2)})`,
         `• *A Pagar / Rendir PDVSA:* Bs. *${m.netoPagarPdvsa.toFixed(2)}*`,
-        `• *Propinas:* Bs. *${m.totalPropinas.toFixed(2)}*`,
-        `• *Entregas en Patio:* *${m.totalEntregadas}* / *${m.totalAptasPatio}* aptas`
+        `• *Entregas en Patio:* *${m.totalEntregadas}* / *${m.totalAptasPatio}* aptas`,
+        "",
+        "*CILINDROS POR TAMAÑO*",
+        ...lineasTamanos,
+        ...(lineasBancos.length ? ["", "*PAGO MÓVIL POR BANCO*", ...lineasBancos] : [])
       ].join('\n');
     }
 
@@ -3189,6 +3362,86 @@ function enviarComprobanteEntregaWs(destino = 'vecino') {
 
     function enviarResumenPdvsaWhatsApp() {
       window.open(`https://wa.me/?text=${encodeURIComponent(construirTextoResumenPdvsa())}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // --- PESTAÑA 7: FEEDBACK Y AGRADECIMIENTOS ---
+    async function enviarFeedbackVecinal(event) {
+      event.preventDefault();
+      const nombre = (document.getElementById('fb-nombre')?.value || '').trim();
+      const tipo = (document.getElementById('fb-tipo')?.value || 'Agradecimiento').trim();
+      const mensaje = (document.getElementById('fb-mensaje')?.value || '').trim();
+      if (!nombre || !mensaje) return;
+
+      const nuevo = {
+        id: `FB-${Date.now()}`,
+        nombre,
+        tipo,
+        mensaje,
+        fecha: new Date().toLocaleString('es-VE')
+      };
+
+      feedbacksVecinosGas.unshift(nuevo);
+      localStorage.setItem('feedbacksVecinosGas', JSON.stringify(feedbacksVecinosGas));
+      renderizarFeedbackVecinal();
+
+      document.getElementById('fb-mensaje').value = '';
+
+      if (sbClient) {
+        try {
+          await sbClient.from('feedback_vecinos_gas').insert({
+            nombre,
+            tipo,
+            mensaje
+          });
+        } catch (_) {
+          // Respaldo local ya guardado
+        }
+      }
+
+      alert("✅ ¡Gracias por tu comentario y aporte a la comunidad!");
+    }
+
+    function enviarFeedbackWhatsAppCreador() {
+      const nombre = (document.getElementById('fb-nombre')?.value || '').trim() || 'Vecino';
+      const tipo = (document.getElementById('fb-tipo')?.value || 'Agradecimiento').trim();
+      const mensaje = (document.getElementById('fb-mensaje')?.value || '').trim() || '¡Gracias por el sistema comunitario de Gas Vecinal Las Mercedes!';
+      const texto = [
+        "💬 *GAS VECINAL LAS MERCEDES — FEEDBACK / APORTE*",
+        `De: *${nombre}*`,
+        `Tipo: *${tipo}*`,
+        `Mensaje: ${mensaje}`
+      ].join('\n');
+      window.open(`https://wa.me/584124519810?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderizarFeedbackVecinal() {
+      const contenedor = document.getElementById('lista-feedback-vecinal');
+      const badge = document.getElementById('contador-feedback-badge');
+      if (!contenedor) return;
+
+      if (badge) badge.textContent = `${feedbacksVecinosGas.length} ${feedbacksVecinosGas.length === 1 ? 'mensaje' : 'mensajes'}`;
+      if (!feedbacksVecinosGas.length) {
+        contenedor.innerHTML = `<div class="text-xs text-slate-400 italic">Aún no hay mensajes publicados. ¡Sé el primero en dejar tu aporte!</div>`;
+        return;
+      }
+
+      contenedor.innerHTML = feedbacksVecinosGas.map(f => {
+        const badgeColor = f.tipo.includes('Agradecimiento')
+          ? 'bg-emerald-100 text-emerald-800'
+          : f.tipo.includes('Reporte')
+            ? 'bg-red-100 text-red-800'
+            : 'bg-amber-100 text-amber-800';
+        return `
+          <div class="border border-slate-200 rounded-lg p-3 bg-slate-50/70 space-y-1">
+            <div class="flex justify-between items-center gap-2">
+              <strong class="text-xs text-slate-800">${escaparHtmlTexto(f.nombre)}</strong>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded ${badgeColor}">${escaparHtmlTexto(f.tipo)}</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">${escaparHtmlTexto(f.mensaje)}</p>
+            <div class="text-[10px] text-slate-400">${escaparHtml(f.fecha || '')}</div>
+          </div>
+        `;
+      }).join('');
     }
   </script>
 
