@@ -1181,11 +1181,10 @@
         : "bg-amber-700 text-amber-100 px-2.5 py-1 rounded-lg text-[11px] font-semibold";
     }
 
-    document.addEventListener("DOMContentLoaded", async () => {
-      if (!localStorage.getItem("gas_rol")) {
-        localStorage.setItem("gas_rol", "VECINO");
-        localStorage.setItem("gas_usuario", "Vecino");
-      }
+       document.addEventListener("DOMContentLoaded", async () => {
+      localStorage.setItem("gas_rol", "VECINO");
+      localStorage.setItem("gas_usuario", "Vecino");
+      localStorage.removeItem("gas_cedula");
       aplicarPermisosRol();
       agregarFilaBombona('Gde (43kg)', '');
       prepararNuevaCampana();
