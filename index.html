@@ -1091,6 +1091,9 @@
         </div>
         <div id="errorLogin" class="text-red-500 text-sm hidden"></div>
         <div class="flex justify-end space-x-3 mt-6">
+        <button type="button" onclick="salirModoVecino()" class="px-3 py-2 bg-amber-100 text-amber-800 hover:bg-amber-200 rounded-lg text-sm font-medium">
+        Volver a Vecino
+        </button>
           <button type="button" onclick="cerrarModalRol()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 text-xs font-semibold">Cancelar</button>
           <button type="button" onclick="ejecutarLogin()" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 text-xs font-semibold">Ingresar</button>
         </div>
@@ -1576,6 +1579,15 @@
 
       errorDiv.textContent = "Usuario o clave incorrectos.";
       errorDiv.classList.remove("hidden");
+    }
+    function salirModoVecino() {
+      localStorage.setItem("gas_rol", "VECINO");
+      localStorage.removeItem("gas_usuario");
+      localStorage.removeItem("gas_cedula");
+      cerrarModalRol();
+      aplicarPermisosRol();
+      if (typeof renderizarCampanas === "function") renderizarCampanas();
+      alert("Modo VECINO activado.");
     }
 
     function aplicarPermisosRol() {
