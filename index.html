@@ -8,8 +8,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <meta name="theme-color" content="#065f46">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23047857'/%3E%3Cg fill='%23ffffff'%3E%3Crect x='11' y='28' width='10' height='22' rx='4'/%3E%3Crect x='14' y='24' width='4' height='4' rx='1'/%3E%3Crect x='26' y='22' width='12' height='28' rx='4.5'/%3E%3Crect x='29.5' y='17.5' width='5' height='4.5' rx='1'/%3E%3Crect x='43' y='15' width='12' height='35' rx='5'/%3E%3Crect x='46.5' y='10.5' width='5' height='4.5' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23047857'/%3E%3Cg fill='%23ffffff'%3E%3Crect x='30' y='78' width='28' height='62' rx='11'/%3E%3Crect x='38.5' y='67' width='11' height='11' rx='3'/%3E%3Crect x='73' y='60' width='34' height='80' rx='13'/%3E%3Crect x='83' y='47' width='14' height='13' rx='3'/%3E%3Crect x='121' y='40' width='34' height='100' rx='14'/%3E%3Crect x='131' y='27' width='14' height='13' rx='3'/%3E%3C/g%3E%3C/svg%3E">
+  <meta property="og:title" content="Gas Vecinal Las Mercedes">
+  <meta property="og:description" content="Gestión de operativos, pagos y entregas de bombonas.">
+  <meta property="og:type" content="website">
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
 
@@ -48,25 +51,25 @@
   <nav class="bg-white border-b shadow-sm">
     <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto space-x-2 py-2">
       <button type="button" onclick="cambiarPestaña(1)" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-700 text-white flex items-center gap-2 whitespace-nowrap shadow-sm">
-        <i class="fa-solid fa-users"></i> 1. Registro
+        <i class="fa-solid fa-users"></i> Registro
       </button>
       <button type="button" onclick="cambiarPestaña(2)" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 whitespace-nowrap">
-        <i class="fa-solid fa-calendar-days"></i> 2. Operativo & Estado
+        <i class="fa-solid fa-calendar-days"></i> Operativo & Estado
       </button>
       <button type="button" onclick="cambiarPestaña(3)" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 whitespace-nowrap">
-        <i class="fa-solid fa-file-invoice-dollar"></i> 3. Pagos & Propinas
+        <i class="fa-solid fa-file-invoice-dollar"></i> Pagos & Propinas
       </button>
       <button type="button" onclick="cambiarPestaña(4)" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 whitespace-nowrap">
-        <i class="fa-solid fa-triangle-exclamation"></i> 4. Recepción Patio (Averías)
+        <i class="fa-solid fa-triangle-exclamation"></i> Recepción Patio (Averías)
       </button>
       <button type="button" onclick="cambiarPestaña(5)" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 whitespace-nowrap">
-        <i class="fa-solid fa-truck-ramp-box"></i> 5. Entrega Patio
+        <i class="fa-solid fa-truck-ramp-box"></i> Entrega Patio
       </button>
       <button type="button" onclick="cambiarPestaña(6)" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 whitespace-nowrap">
-        <i class="fa-solid fa-chart-pie"></i> 6. Resumen y PDVSA
+        <i class="fa-solid fa-chart-pie"></i> Resumen y PDVSA
       </button>
       <button type="button" onclick="cambiarPestaña(7)" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 whitespace-nowrap">
-        <i class="fa-solid fa-book-open-reader"></i> 7. Guía & Buzón
+        <i class="fa-solid fa-book-open-reader"></i> Guía & Buzón
       </button>
     </div>
   </nav>
@@ -127,17 +130,14 @@
           <hr class="my-2">
 
           <div>
-            <div class="flex justify-between items-center mb-2">
-              <label class="text-xs font-bold text-slate-700 uppercase">Bombonas del Vecino</label>
-              <button type="button" onclick="agregarFilaBombona()" class="text-xs bg-emerald-100 text-emerald-700 px-3 py-1 rounded-md font-semibold hover:bg-emerald-200 transition">
-                + Agregar otra
-              </button>
-            </div>
-            <div id="contenedor-bombonas" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
-            <p class="mt-2 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
-            ⚠️ <strong>1 bombona = 1 fila y 1 solo serial</strong> (no escribas rangos como <code>234 - 235</code> ni dos números juntos). Si tienes más de una, pulsa <strong>+ Agregar otra</strong>.
-            </p>
-          </div>
+        <p class="mb-2 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+          ⚠️ <strong>1 bombona = 1 solo campo y 1 solo serial</strong> (no escribas rangos como <code>234 - 235</code> ni dos números juntos). Si tienes más de una, usa <strong>+ Agregar otra</strong> en la fila.
+        </p>
+        <div class="flex justify-between items-center mb-2">
+          <label class="text-xs font-bold text-slate-700 uppercase">Bombonas del Vecino</label>
+        </div>
+        <div id="contenedor-bombonas" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+      </div>
 
           <button type="button" onclick="guardarRegistro()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg shadow-sm transition text-sm mt-4">
             Actualizar / Guardar Registro
@@ -146,10 +146,40 @@
       </div>
 
       <div id="contenedor-listado-general" class="lg:col-span-7 bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col">
-        <div class="flex flex-col md:flex-row justify-between items-center gap-3 mb-4">
-          <h2 class="text-sm font-bold text-slate-700 uppercase">Listado General de Registrados</h2>
-          <input type="text" id="filtro-tabla" onkeyup="filtrarTabla()" placeholder="Buscar cédula o nombre..." class="p-2 border rounded-lg text-xs w-full md:w-64 focus:ring-2 focus:ring-emerald-500 outline-none">
-        </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+    <h2 class="text-sm font-bold text-slate-700 uppercase">Listado General de Registrados</h2>
+
+    <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-start sm:justify-end">
+      <input
+        type="text"
+        id="filtro-tabla"
+        onkeyup="filtrarTabla()"
+        placeholder="Buscar cédula o nombre..."
+        class="p-2 border rounded text-xs w-full sm:w-64 bg-white"
+      />
+      <button
+      type="button"
+      id="btn-lupa-listado"
+      onclick="activarLupaListado()"
+      title="Buscar en el listado general"
+      class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-2 rounded-lg text-xs font-medium shrink-0 flex items-center justify-center"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+      </svg>
+    </button>
+    </div>
+  </div>
+
+  <!-- RESUMEN VECINOS Y DESGLOSE DE BOMBONAS (PASO 1) -->
+  <div id="panel-resumen-listado" class="mb-3 space-y-2">
+    <div class="text-sm font-semibold text-slate-700">
+      Vecinos registrados: <span id="resumen-total-vecinos" class="text-emerald-700 font-bold">0</span>
+      <span id="resumen-vecinos-filtrados" class="text-xs text-slate-500 ml-1"></span>
+    </div>
+
+    <div id="desglose-bombonas-resumen" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs"></div>
+  </div>
 
         <div class="overflow-x-auto flex-1 border rounded-lg">
           <table class="w-full text-left border-collapse text-xs">
@@ -236,6 +266,12 @@
 
     <!-- PESTAÑA 3: PAGOS & PROPINAS + VISOR COTEJO + EXPORTAR CSV -->
     <section id="seccion-3" class="seccion-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-12 bg-white px-6 py-3.5 rounded-xl shadow-sm border border-slate-200 flex flex-col items-center justify-center text-center">
+      <div class="flex flex-col items-center gap-1">
+          <div id="pago-campana-select" data-value="" class="w-full max-w-2xl text-center text-base sm:text-lg font-extrabold text-emerald-800 border-b-2 border-emerald-200 py-1 px-3 select-none">Operativo 1 - Noviembre de 2026</div>
+          
+        </div>
+    </div>
       <div class="lg:col-span-6 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
         <div class="flex justify-between items-center mb-4 pb-2 border-b">
           <h2 class="text-sm font-bold text-slate-700 uppercase flex items-center gap-2">
@@ -248,14 +284,12 @@
             <button type="button" onclick="limpiarFormularioPago()" class="text-xs text-emerald-700 hover:underline font-semibold">Limpiar</button>
           </div>
         </div>
+        
+ <form id="formPagos" onsubmit="enviarPagoVecinal(event)" class="space-y-4">
+          <div id="aviso-cierre-pagos" class="hidden w-full p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs font-bold"></div>
 
-        <form id="formPagos" onsubmit="enviarPagoVecinal(event)" class="space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Operativo</label>
-              <select id="pago-campana-select" onchange="refrescarPreciosCarritoYSeleccion(); renderizarTablaPagos();" class="w-full p-2 border rounded-lg text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none" required></select>
-            </div>
-            <div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5">
               <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Cédula del Vecino</label>
               <div class="flex gap-2">
                 <input type="number" id="pago-cedula" placeholder="Ej: 8686731" class="w-full p-2 border rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none" onkeydown="if (event.key === 'Enter') { event.preventDefault(); buscarVecinoParaPago(this.value); }" required>
@@ -264,11 +298,10 @@
                 </button>
               </div>
             </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nombre y Apellido del Vecino</label>
-            <input type="text" id="pago-nombre" placeholder="Se llena automáticamente al buscar cédula" class="w-full p-2 border rounded-lg text-sm bg-slate-50 text-slate-600 outline-none" readonly required>
+            <div class="md:col-span-7">
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nombre y Apellido del Vecino</label>
+              <input type="text" id="pago-nombre" placeholder="Se llena automáticamente al buscar cédula" class="w-full p-2 border rounded-lg text-sm bg-slate-50 text-slate-600 outline-none" readonly required>
+            </div>
           </div>
 
           <div>
@@ -284,7 +317,7 @@
             <div id="aviso-precio-bombona" class="text-[11px] text-emerald-700 font-semibold mt-1"></div>
           </div>
 
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-700 uppercase">Bombonas en este reporte</span>
               <span class="text-[11px] text-slate-500">¿Adicionar otra de su registro?</span>
@@ -734,6 +767,17 @@
                 </tr>
               </thead>
               <tbody id="tabla-resumen-tamanos-body" class="divide-y divide-slate-100"></tbody>
+              <tfoot id="tabla-resumen-tamanos-foot" class="bg-slate-50 font-bold text-slate-800 border-t-2 border-slate-300">
+            <tr>
+              <td class="p-2.5 uppercase">Total</td>
+              <td id="resumen-tam-total-pagadas" class="p-2.5 text-center">0</td>
+              <td id="resumen-tam-total-recibidas" class="p-2.5 text-center text-emerald-700">0</td>
+              <td id="resumen-tam-total-averias" class="p-2.5 text-center text-red-700">0</td>
+              <td id="resumen-tam-total-entregadas" class="p-2.5 text-center text-blue-700">0</td>
+              <td id="resumen-tam-total-subtotal" class="p-2.5 text-right font-mono">Bs. 0.00</td>
+              ```[cite: 22]
+            </tr>
+      </tfoot>
             </table>
           </div>
         </div>
@@ -828,9 +872,8 @@
 
         <div class="space-y-4">
           <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-2">
-            <h3 class="text-xs font-extrabold text-emerald-800 uppercase flex items-center gap-2">
-              <span class="bg-emerald-700 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px]">1</span>
-              Pestaña 1. Registro (Censo de Vecinos y Cilindros)
+              <h3 class="text-xs font-extrabold text-emerald-800 uppercase flex items-center gap-2">
+               Registro (Censo de Vecinos y Cilindros)
             </h3>
             <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-5">
               <li><strong>Cédula:</strong> escribe solo números sin puntos ni letras (Ej: <code class="bg-white px-1.5 py-0.5 border rounded">8686731</code>) y pulsa la <strong>lupa</strong> para verificar si ya estás registrado.</li>
@@ -843,9 +886,8 @@
 
           <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-2">
             <h3 class="text-xs font-extrabold text-emerald-800 uppercase flex items-center gap-2">
-              <span class="bg-emerald-700 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px]">2</span>
-              Pestaña 3. Pagos & Propinas (Reporte de Jornada)
-            </h3>
+              Pagos & Propinas (Reporte de Jornada)
+                </h3>
             <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-5">
               <li><strong>Busca tu cédula:</strong> escríbela y pulsa la <strong>lupa</strong>; aparecerá tu nombre y la lista de tus bombonas registradas.</li>
               <li><strong>Adiciona tus cilindros:</strong> elige la bombona y pulsa <strong>+ Adicionar</strong>. Repite si pagas varias juntas.</li>
@@ -1224,6 +1266,7 @@
           cargarFeedbacksDesdeSupabase()
         ]);
         renderizarTodoLocal();
+        evaluarEstadoPagosCampana();
         setEstadoSync("● Sincronizado Supabase", true);
       } catch (e) {
         console.warn("Error sincronizando con Supabase:", e);
@@ -1281,10 +1324,11 @@
       }
     }
 
-    async function cargarCampanasDesdeSupabase() {
+  async function cargarCampanasDesdeSupabase() {
       const { data, error } = await sbClient.from('campanas_gas').select('*').order('fecha', { ascending: false });
       if (error || !Array.isArray(data) || data.length === 0) return;
       campanasGas = data.map(c => ({
+        pagosCerrados: Boolean(c.pagos_cerrados),
         id: c.id_campana,
         nombre: c.nombre,
         fecha: c.fecha,
@@ -1299,6 +1343,7 @@
         totalPropinas: Number(c.total_propinas) || 0
       }));
       localStorage.setItem('campanasGas', JSON.stringify(campanasGas));
+      evaluarEstadoPagosCampana();  
     }
 
     async function cargarPagosDesdeSupabase() {
@@ -1528,8 +1573,12 @@
       if (num === 7) renderizarFeedbackVecinal();
       if (num === 6) renderizarResumenPdvsa();
       if (num === 5) renderizarTablaEntregas();
+      if (num === 3) {
+        renderizarTablaPagos();
+        evaluarEstadoPagosCampana();
+      }
       if (num === 4) renderizarTablaAverias();
-      if (num === 3) renderizarTablaPagos();
+ 
     }
 
     function abrirModalRol() {
@@ -1714,15 +1763,16 @@
       if (!contenedor) return;
       const divFila = document.createElement('div');
       divFila.className = 'flex gap-2 items-center bg-slate-50 p-2 rounded-lg border mb-2';
-      divFila.innerHTML = `
-        <select class="bombona-tamano p-1.5 border rounded text-xs bg-white">
-          <option value="Peq (10kg)" ${tamano === 'Peq (10kg)' ? 'selected' : ''}>Peq (10kg)</option>
-          <option value="Med (18kg)" ${tamano === 'Med (18kg)' ? 'selected' : ''}>Med (18kg)</option>
-          <option value="Gde (43kg)" ${tamano === 'Gde (43kg)' ? 'selected' : ''}>Gde (43kg)</option>
-        </select>
-        <input type="text" placeholder="Nº Serial o S/N" class="bombona-serial p-1.5 border rounded text-xs flex-1" value="${serial}">
-        <button type="button" onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-700 px-2 font-bold" title="Eliminar fila">🗑</button>
-      `;
+     divFila.innerHTML = `
+      <select class="bombona-tamano p-1.5 border rounded text-xs bg-white">
+      <option value="Peq (10kg)" ${tamano === 'Peq (10kg)' ? 'selected' : ''}>Peq (10kg)</option>
+      <option value="Med (18kg)" ${tamano === 'Med (18kg)' ? 'selected' : ''}>Med (18kg)</option>
+      <option value="Gde (43kg)" ${tamano === 'Gde (43kg)' ? 'selected' : ''}>Gde (43kg)</option>
+    </select>
+    <input type="text" placeholder="Serial o S/N" class="bombona-serial w-28 sm:w-32 p-1.5 border rounded text-xs" value="${serial}">
+    <button type="button" onclick="agregarFilaBombona()" class="text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1.5 rounded-md whitespace-nowrap">+ Agregar otra</button>
+    <button type="button" onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-700 px-2 font-bold" title="Eliminar fila"><i class="fa-solid fa-trash"></i></button>
+  `;
       contenedor.appendChild(divFila);
     }
 
@@ -1784,19 +1834,21 @@
         const serialRaw = inputSerial.value.trim();
 
         if (!serialRaw) {
-          alert(`⚠️ En la fila de ${tamano} el campo de serial está vacío. Escribe S/N si no tiene número o ingresa UN SOLO serial sin espacios.`);
+          alert(`⚠️ En la fila de ${tamano} el campo de serial está vacío. Escribe S/N (o sn) si no tiene número o ingresa UN SOLO serial numérico sin espacios.`);
           inputSerial.focus();
           return;
         }
 
-        if (serialRaw.toUpperCase() === 'S/N') {
+        const serialUpper = serialRaw.toUpperCase();
+        if (serialUpper === 'S/N' || serialUpper === 'SN') {
+          inputSerial.value = 'S/N';
           bombonasResumen.push(`${tamano} [S/N]`);
           bombonasDetalle.push({ tamano, serial: 'S/N' });
           continue;
         }
 
-        if (/\s/.test(serialRaw) || /[-/,;]/.test(serialRaw)) {
-          alert(`⚠️ En la fila de ${tamano} ingresaste "${serialRaw}". No se permiten espacios ni múltiples números o rangos (como 234 - 235). Escribe UN SOLO serial pegado o usa S/N, y agrega otra fila con "+ Agregar otra" si tienes más bombonas.`);
+        if (!/^\d+$/.test(serialRaw)) {
+          alert(`⚠️ En la fila de ${tamano} ingresaste "${serialRaw}". Usa solo números o S/N / sn (sin espacios, guiones ni rangos como 234 - 235).`);
           inputSerial.focus();
           return;
         }
@@ -1820,6 +1872,7 @@
 
       localStorage.setItem('registrosGas', JSON.stringify(registrosGas));
       renderizarTabla();
+
       let sincronizadoSB = false;
       if (sbClient) {
         try {
@@ -1857,19 +1910,26 @@
             if (errInsCil) throw errInsCil;
           }
 
-          setEstadoSync("● Sincronizado Supabase", true);
           sincronizadoSB = true;
+          setEstadoSync("• Sincronizado Supabase", true);
         } catch (e) {
           console.error("Error guardando vecino/cilindros en Supabase:", e);
           setEstadoSync("! Guardado local (revisar SB)", false);
+          alert("⚠️ Se guardó en este equipo, pero hubo un problema al sincronizar con Supabase:\n" + (e.message || e));
         }
       }
 
+      localStorage.setItem('registrosGas', JSON.stringify(registrosGas));
+      renderizarTabla();
       limpiarFormulario();
+
       if (sincronizadoSB) {
+        if (typeof sincronizarTodoSupabase === 'function') {
+          await sincronizarTodoSupabase();
+        }
         alert("¡Registro guardado y sincronizado!");
       } else {
-        alert("Guardado localmente. Revisa el estado de sincronización con Supabase.");
+        alert("Registro guardado localmente.");
       }
     }
 
@@ -1889,9 +1949,13 @@
       tbody.innerHTML = '';
       if (registrosGas.length === 0) {
         tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400">No hay registros cargados aún.</td></tr>`;
+        if (typeof actualizarResumenListadoGeneral === 'function') {
+           actualizarResumenListadoGeneral(registrosGas, registrosGas.length);
+        }
         return;
       }
       registrosGas.forEach((r, idx) => {
+
         const telLimpio = limpiarTelefonoInput(r.telefono || '');
         const tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50 border-b";
@@ -1907,6 +1971,9 @@
         `;
         tbody.appendChild(tr);
       });
+      if (typeof actualizarResumenListadoGeneral === 'function') {
+         actualizarResumenListadoGeneral(registrosGas, registrosGas.length);
+      }
     }
 
     function cargarParaEditar(cedula) {
@@ -1931,7 +1998,133 @@
       document.querySelectorAll('#tabla-registros-body tr').forEach(fila => {
         fila.style.display = fila.innerText.toLowerCase().includes(filtro) ? '' : 'none';
       });
+      const totalFilas = document.querySelectorAll('#tabla-registros-body tr').length;
+      const visibles = Array.from(document.querySelectorAll('#tabla-registros-body tr'))
+      .filter((fila) => fila.style.display !== 'none').length;
+
+      if (typeof actualizarResumenListadoGeneral === 'function' && Array.isArray(window.registrosGas)) {
+        actualizarResumenListadoGeneral(window.registrosGas, visibles);
+        } else if (typeof actualizarResumenListadoGeneral === 'function' && typeof registrosGas !== 'undefined') {
+          actualizarResumenListadoGeneral(registrosGas, visibles);
+      }
     }
+function activarLupaListado() {
+  const inputFiltro = document.getElementById('filtro-tabla');
+  if (inputFiltro) {
+    inputFiltro.focus();
+  }
+  if (typeof filtrarTabla === 'function') {
+    filtrarTabla();
+  }
+}
+
+function obtenerBombonasDeRegistro(reg) {
+  if (reg && Array.isArray(reg.bombonasDetalle) && reg.bombonasDetalle.length > 0) {
+    return reg.bombonasDetalle.map((b) => ({
+      tamano: String((b && b.tamano) || 'Sin tamaño').trim(),
+      serial: String((b && b.serial) || '').trim(),
+    }));
+  }
+
+  const texto = String((reg && reg.bombonasTexto) || '').trim();
+  if (!texto) return [];
+
+  return texto.split(',').map((parte) => {
+    const match = parte.trim().match(/^(.+?)\s*\[([^\]]*)\]$/);
+    if (match) {
+      return {
+        tamano: match[1].trim(),
+        serial: match[2].trim(),
+      };
+    }
+    return {
+      tamano: parte.trim() || 'Sin tamaño',
+      serial: '',
+    };
+  });
+}
+
+function actualizarResumenListadoGeneral(registrosTotales, registrosMostrados) {
+  const elTotalVecinos = document.getElementById('resumen-total-vecinos');
+  const elFiltrados = document.getElementById('resumen-vecinos-filtrados');
+  const elDesglose = document.getElementById('desglose-bombonas-resumen');
+
+  const listaTotal = Array.isArray(registrosTotales) ? registrosTotales : [];
+  const mostradosNum = typeof registrosMostrados === 'number'
+    ? registrosMostrados
+    : (Array.isArray(registrosMostrados) ? registrosMostrados.length : listaTotal.length);
+
+  if (elTotalVecinos) {
+    elTotalVecinos.textContent = String(listaTotal.length);
+  }
+  if (elFiltrados) {
+    elFiltrados.textContent =
+      mostradosNum !== listaTotal.length
+        ? `(Mostrando ${mostradosNum})`
+        : '';
+  }
+  if (!elDesglose) return;
+
+  const porTamano = {};
+  let totalConNumero = 0;
+  let totalSinNumero = 0;
+
+  for (const reg of listaTotal) {
+    const items = obtenerBombonasDeRegistro(reg);
+    for (const item of items) {
+      const tam = item.tamano || 'Sin tamaño';
+      if (!porTamano[tam]) {
+        porTamano[tam] = { conNumero: 0, sinNumero: 0, total: 0 };
+      }
+
+      const serialUpper = item.serial.toUpperCase();
+      const esSinNumero = !serialUpper || serialUpper === 'S/N' || serialUpper === 'SN';
+
+      if (esSinNumero) {
+        porTamano[tam].sinNumero += 1;
+        totalSinNumero += 1;
+      } else {
+        porTamano[tam].conNumero += 1;
+        totalConNumero += 1;
+      }
+      porTamano[tam].total += 1;
+    }
+  }
+
+  const tamanos = Object.keys(porTamano);
+  if (tamanos.length === 0) {
+    elDesglose.innerHTML =
+      '<div class="col-span-full text-slate-500 bg-slate-50 border rounded p-2">Sin bombonas registradas aún.</div>';
+    return;
+  }
+
+  const tarjetas = tamanos.map((tam) => {
+    const d = porTamano[tam];
+    return `
+      <div class="bg-slate-50 border border-slate-200 rounded p-2.5">
+        <div class="font-semibold text-slate-800">${tam}</div>
+        <div class="text-slate-600 mt-1">
+          Con número: <span class="font-semibold text-emerald-700">${d.conNumero}</span> ·
+          Sin número (S/N): <span class="font-semibold text-amber-700">${d.sinNumero}</span>
+        </div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Subtotal: ${d.total}</div>
+      </div>
+    `;
+  });
+
+  tarjetas.push(`
+    <div class="bg-emerald-50 border border-emerald-200 rounded p-2.5">
+      <div class="font-semibold text-emerald-900">Total general bombonas</div>
+      <div class="text-emerald-800 mt-1">
+        Con número: <span class="font-bold">${totalConNumero}</span> ·
+        S/N: <span class="font-bold">${totalSinNumero}</span>
+      </div>
+      <div class="text-[11px] text-emerald-700 mt-0.5 font-bold">Total: ${totalConNumero + totalSinNumero}</div>
+    </div>
+  `);
+
+  elDesglose.innerHTML = tarjetas.join('');
+}
 
     // --- PESTAÑA 2: OPERATIVOS ---
     function prepararNuevaCampana() {
@@ -2075,6 +2268,69 @@
       ].join("\n");
       window.open(`https://wa.me/?text=${encodeURIComponent(textoCierreWs)}`, "_blank", "noopener,noreferrer");
     }
+  async function alternarCierrePagos(id) {
+      const rol = localStorage.getItem("gas_rol") || "VECINO";
+      if (rol !== "ADMIN") {
+        alert("Solo un Administrador puede cerrar o reabrir la recepción de pagos.");
+        return;
+      }
+      const camp = campanasGas.find(c => String(c.id) === String(id));
+      if (!camp) return;
+
+      const vaACerrar = !Boolean(camp.pagosCerrados);
+      const msg = vaACerrar
+        ? `¿Cerrar la recepción de pagos para vecinos en "${camp.nombre}"? Se mostrará el aviso de fecha de recepción culminada.`
+        : `¿Reabrir la recepción de pagos para vecinos en "${camp.nombre}"?`;
+
+      if (!confirm(msg)) return;
+
+      camp.pagosCerrados = vaACerrar;
+      camp.pagosCerradosEn = vaACerrar ? new Date().toISOString() : null;
+      localStorage.setItem("campanasGas", JSON.stringify(campanasGas));
+      renderizarTodoLocal();
+
+     if (sbClient) {
+        const { data: updatedRows, error } = await sbClient
+          .from('campanas_gas')
+          .update({ pagos_cerrados: vaACerrar })
+          .eq('id_campana', String(id))
+          .select('id_campana, pagos_cerrados');
+
+        if (error || !updatedRows || updatedRows.length === 0) {
+          alert("⚠️ No se pudo guardar el estado en Supabase. Revisa la conexión o permisos.");
+          return;
+        }
+      }
+}
+
+function evaluarEstadoPagosCampana() {
+  const rol = localStorage.getItem("gas_rol") || "VECINO";
+  const select = document.getElementById("pago-campana-select");
+  const aviso = document.getElementById("aviso-cierre-pagos");
+  const camp = campanasGas.find(c => String(c.id) === String(select ? select.value : "")) || campanasGas.find(c => c.estado === "ACTIVA") || campanasGas[0];
+  const cerradoParaVecino = rol !== "ADMIN" && camp && (Boolean(camp.pagosCerrados) || camp.estado !== "ACTIVA");
+
+  if (aviso) {
+  if (cerradoParaVecino) {
+    aviso.classList.remove("hidden");
+    aviso.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1.5"></i> Fecha de recepción culminada — Ya no se reciben ni registran más pagos en este operativo.`;
+  } else {
+    aviso.classList.add("hidden");
+    aviso.innerHTML = "";
+  }
+}
+
+  // Bloquea controles del formulario de pago solo cuando es vecino y está cerrado
+  const seccionPago = document.getElementById("seccion-3");
+  if (seccionPago) {
+    seccionPago.querySelectorAll("input, select, textarea, button").forEach(el => {
+      if (el.id === "pago-campana-select") return;
+      el.disabled = Boolean(cerradoParaVecino);
+      el.classList.toggle("opacity-50", Boolean(cerradoParaVecino));
+      el.classList.toggle("cursor-not-allowed", Boolean(cerradoParaVecino));
+    });
+  }
+}
 
     function renderizarCampanas() {
       const contenedor = document.getElementById("contenedor-historial-campanas");
@@ -2091,10 +2347,17 @@
         const badgeEstado = esActiva
           ? `<span class="bg-amber-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">ACTIVA</span>`
           : `<span class="bg-slate-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">CULMINADA</span>`;
+        const pagosCerrados = Boolean(c.pagosCerrados) || c.estado !== "ACTIVA";
+        const badgePagos = pagosCerrados
+          ? `<span class="ml-1.5 bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Pagos cerrados</span>`
+          : `<span class="ml-1.5 bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Pagos abiertos</span>`;
         const controlesAdmin = rol === "ADMIN" ? `
-          <div class="flex justify-end gap-2 mt-3 pt-2 border-t border-slate-200/70">
+          <div class="flex flex-wrap justify-end gap-2 mt-3 pt-2 border-t border-slate-200/70">
             <button type="button" onclick="editarCampana('${c.id}')" class="text-xs bg-white border border-slate-300 text-slate-700 px-3 py-1 rounded-lg hover:bg-slate-100 font-medium">
               <i class="fa-solid fa-pen mr-1"></i> Editar
+            </button>
+            <button type="button" onclick="alternarCierrePagos('${c.id}')" class="text-xs ${c.pagosCerrados ? 'bg-amber-600 hover:bg-amber-700' : 'bg-slate-800 hover:bg-slate-900'} text-white px-3 py-1 rounded-lg font-semibold shadow-sm">
+              <i class="fa-solid ${c.pagosCerrados ? 'fa-lock-open' : 'fa-lock'} mr-1"></i> ${c.pagosCerrados ? 'Reabrir Pagos' : 'Cerrar Pagos'}
             </button>
             ${esActiva ? `<button type="button" onclick="culminarCampana('${c.id}')" class="text-xs bg-red-600 text-white px-3 py-1 rounded-lg hover:bg-red-700 font-semibold shadow-sm"><i class="fa-solid fa-flag-checkered mr-1"></i> Culminar</button>` : ''}
           </div>` : "";
@@ -2107,7 +2370,7 @@
               <h3 class="font-bold text-slate-800 text-sm">${c.nombre}</h3>
               <p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-calendar mr-1"></i> ${c.fecha} <span class="ml-2 font-mono text-[10px] text-slate-400">[ID: ${c.id}]</span></p>
             </div>
-            ${badgeEstado}
+            ${badgeEstado}${badgePagos}
           </div>
           <div class="grid grid-cols-3 gap-2 bg-white p-2.5 rounded-lg border border-slate-200/80 text-xs">
             <div><span class="text-slate-400">10kg:</span> <strong class="text-slate-700">Bs. ${Number(c.precio10 || 0).toFixed(2)}</strong></div>
@@ -2127,6 +2390,7 @@
       select.innerHTML = '';
       if (!campanasGas.length) {
         select.innerHTML = `<option value="2026-11-01">Operativo 1 - Noviembre 2026 (ACTIVA)</option>`;
+        evaluarEstadoPagosCampana();
         return;
       }
       campanasGas.forEach(c => {
@@ -2137,6 +2401,7 @@
         else if (!prev && c.estado === 'ACTIVA') opt.selected = true;
         select.appendChild(opt);
       });
+      evaluarEstadoPagosCampana();
     }
 
     // --- PESTAÑA 3: PAGOS, COTEJO Y CSV ---
@@ -2376,6 +2641,14 @@
       if (!confirmarDesglosePagoMixto()) {
         return;
       }
+        const rolActualEnvio = localStorage.getItem("gas_rol") || "VECINO";
+        const campanaIdEnvio = (document.getElementById('pago-campana-select')?.value || '').trim();
+        const campEnvio = campanasGas.find(c => String(c.id) === campanaIdEnvio);
+        if (rolActualEnvio !== "ADMIN" && campEnvio && (Boolean(campEnvio.pagosCerrados) || campEnvio.estado !== "ACTIVA")) {
+          alert("Fecha de recepción culminada — Ya no se reciben ni registran más pagos en este operativo.");
+          evaluarEstadoPagosCampana();
+          return;
+        }
 
       if (btnSubmit) {
         btnSubmit.disabled = true;
@@ -3483,7 +3756,23 @@
           <td class="p-2.5 text-right font-mono font-bold">Bs. ${f.monto.toFixed(2)}</td>
         </tr>
       `).join('');
+        const totTam = filas.reduce(
+    (acc, f) => {
+      acc.pagadas += Number(f.pagadas || 0);
+      acc.recibidas += Number(f.recibidas || 0);
+      acc.averias += Number(f.averias || 0);
+      acc.entregadas += Number(f.entregadas || 0);
+      acc.monto += Number(f.monto || 0);
+      return acc;
+    },
+    { pagadas: 0, recibidas: 0, averias: 0, entregadas: 0, monto: 0 }
+  );
 
+  setTxt('resumen-tam-total-pagadas', String(totTam.pagadas));
+  setTxt('resumen-tam-total-recibidas', String(totTam.recibidas));
+  setTxt('resumen-tam-total-averias', String(totTam.averias));
+  setTxt('resumen-tam-total-entregadas', String(totTam.entregadas));
+  setTxt('resumen-tam-total-subtotal', `Bs. ${totTam.monto.toFixed(2)}`);
       document.getElementById('detalle-cuadre-pdvsa').innerHTML = `
         <div class="flex justify-between py-1.5 border-b"><span>Subtotal bombonas pagadas:</span><strong>Bs. ${m.subtotalBombonasPagadas.toFixed(2)}</strong></div>
         <div class="flex justify-between py-1.5 border-b text-amber-800"><span>Total propinas / logística:</span><strong>+ Bs. ${m.totalPropinas.toFixed(2)}</strong></div>
@@ -3631,7 +3920,7 @@
               <span class="text-[10px] font-bold px-2 py-0.5 rounded ${badgeColor}">${escaparHtmlTexto(f.tipo)}</span>
             </div>
             <p class="text-xs text-slate-700 leading-relaxed">${escaparHtmlTexto(f.mensaje)}</p>
-            <div class="text-[10px] text-slate-400">${escaparHtml(f.fecha || '')}</div>
+            <div class="text-[10px] text-slate-400">${escaparHtmlTexto(f.fecha || '')}</div>
           </div>
         `;
       }).join('');
