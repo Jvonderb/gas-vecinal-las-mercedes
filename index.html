@@ -2384,25 +2384,26 @@ function evaluarEstadoPagosCampana() {
     }
 
     function actualizarSelectCampanasPago() {
-      const select = document.getElementById('pago-campana-select');
-      if (!select) return;
-      const prev = select.value;
-      select.innerHTML = '';
-      if (!campanasGas.length) {
-        select.innerHTML = `<option value="2026-11-01">Operativo 1 - Noviembre 2026 (ACTIVA)</option>`;
-        evaluarEstadoPagosCampana();
-        return;
-      }
-      campanasGas.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c.id;
-        opt.textContent = `${c.nombre} (${c.estado || 'ACTIVA'})`;
-        if (prev && String(opt.value) === String(prev)) opt.selected = true;
-        else if (!prev && c.estado === 'ACTIVA') opt.selected = true;
-        select.appendChild(opt);
-      });
-      evaluarEstadoPagosCampana();
-    }
+  const select = document.getElementById('pago-campana-select');
+  if (!select) return;
+
+  const activa = Array.isArray(campanasGas)
+    ? campanasGas.find(c => c.estado === 'ACTIVA')
+    : null;
+
+  if (!activa) {
+    select.dataset.value = '';
+    select.value = '';
+    select.textContent = 'No hay operativo activo';
+    evaluarEstadoPagosCampana();
+    return;
+  }
+
+  select.dataset.value = String(activa.id);
+  select.value = String(activa.id);
+  select.textContent = `${activa.nombre} (${activa.estado || 'ACTIVA'})`;
+  evaluarEstadoPagosCampana();
+}
 
     // --- PESTAÑA 3: PAGOS, COTEJO Y CSV ---
     function buscarVecinoParaPago(cedulaIngresada) {
