@@ -310,11 +310,12 @@
               <select id="pago-bombona-select" onchange="mostrarPrecioBombonaSeleccionada()" class="w-full p-2 border rounded-lg text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
                 <option value="">Primero busque una cédula...</option>
               </select>
-              <button type="button" onclick="agregarBombonaAlCarrito()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg whitespace-nowrap transition">
+              <button type="button" id="btn-agregar-bombona" onclick="agregarBombonaAlCarrito()" class="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold px-3 py-2 rounded-lg whitespace-nowrap transition">
                 + Adicionar
               </button>
             </div>
             <div id="aviso-precio-bombona" class="text-[11px] text-emerald-700 font-semibold mt-1"></div>
+            <div id="aviso-bombona-pago" role="status" aria-live="polite" class="hidden"></div>
           </div>
 
         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
@@ -408,7 +409,7 @@
       </div>
 
       <!-- Listado de Pagos + Cotejo + Exportación CSV -->
-      <div class="lg:col-span-6 bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col space-y-4">
+      <div id="panel-staff-pagos" class="lg:col-span-6 bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col space-y-4">
         <div class="flex flex-wrap justify-between items-center gap-2 pb-2 border-b">
           <div>
             <h2 class="text-sm font-bold text-slate-700 uppercase">Pagos, Cotejo y Cierre CSV</h2>
@@ -775,7 +776,7 @@
               <td id="resumen-tam-total-averias" class="p-2.5 text-center text-red-700">0</td>
               <td id="resumen-tam-total-entregadas" class="p-2.5 text-center text-blue-700">0</td>
               <td id="resumen-tam-total-subtotal" class="p-2.5 text-right font-mono">Bs. 0.00</td>
-              ```[cite: 22]
+            
             </tr>
       </tfoot>
             </table>
@@ -1200,6 +1201,9 @@
     let campanasGas = JSON.parse(localStorage.getItem('campanasGas')) || [];
     let pagosRegistradosCampana = JSON.parse(localStorage.getItem('pagosRegistradosCampana')) || [];
     let bombonasSeleccionadasPago = [];
+    let vecinoPagoActual = null;
+    let pagoEnCurso = false;
+    let agregandoBombonaEnCurso = false;
     let averiasPatioGas = JSON.parse(localStorage.getItem('averiasPatioGas')) || [];
     let bombonasPagadasVecinoPatio = [];
     let entregasPatioGas = JSON.parse(localStorage.getItem('entregasPatioGas')) || [];
@@ -1290,6 +1294,7 @@
           if (!ced) return;
           if (!cilindrosPorCedula.has(ced)) cilindrosPorCedula.set(ced, []);
           cilindrosPorCedula.get(ced).push({
+            id: c.id_cilindro || '',
             tamano: c.bombona_tamano || 'Peq (10kg)',
             serial: c.numero_bombona || 'S/N'
           });
@@ -1302,6 +1307,7 @@
           if (!ced) return null;
           const bombonasDetalle = cilindrosPorCedula.get(ced) || [
             {
+              id: '',
               tamano: row.bombona_tamano || 'Peq (10kg)',
               serial: row.numero_bombona || 'S/N'
             }
@@ -1347,6 +1353,12 @@
     }
 
     async function cargarPagosDesdeSupabase() {
+      const rolActual = (localStorage.getItem("gas_rol") || "VECINO").toUpperCase();
+      if (rolActual === "VECINO") {
+        pagosRegistradosCampana = [];
+        localStorage.removeItem('pagosRegistradosCampana');
+        return;
+      }
       const { data, error } = await sbClient.from('pagos_gas').select('*').order('fecha_registro', { ascending: false });
       if (error || !Array.isArray(data)) return;
       const porLote = new Map();
@@ -1625,6 +1637,9 @@
         cerrarModalRol();
         aplicarPermisosRol();
         renderizarCampanas();
+        if (typeof sincronizarTodoSupabase === "function") {
+          await sincronizarTodoSupabase();
+        }
         alert(`¡Bienvenido, ${nombreValidado}! Rol: ${rolValidado}`);
         return;
       }
@@ -1647,16 +1662,14 @@
       const nombre = localStorage.getItem("gas_usuario") || "Vecino";
       const badgeTexto = document.getElementById("badge-rol-texto");
       if (badgeTexto) badgeTexto.textContent = `Modo: ${rol} (${nombre})`;
-
-      const btnCambiarClave = document.getElementById("btn-cambiar-clave-rol");
-      if (btnCambiarClave) {
-        btnCambiarClave.classList.toggle("hidden", !["ADMIN", "OPERADOR"].includes(rol));
-      }
-
-      const tabs = document.querySelectorAll(".tab-btn");
-      tabs.forEach((tab, index) => {
-        const numTab = index + 1;
-        if (rol === "ADMIN") {
+         const btnCambiarClave = document.getElementById("btn-cambiar-clave-rol");
+         if (btnCambiarClave) {
+           btnCambiarClave.classList.toggle("hidden", !["ADMIN", "OPERADOR"].includes(rol));
+         }
+         const tabs = document.querySelectorAll(".tab-btn");
+         tabs.forEach((tab, index) => {
+         const numTab = index + 1;
+         if (rol === "ADMIN") {
           tab.style.display = "flex";
         } else if (rol === "OPERADOR") {
           tab.style.display = [1, 3, 4, 5, 7].includes(numTab) ? "flex" : "none";
@@ -1668,8 +1681,24 @@
       if (contListadoGeneral) {
         contListadoGeneral.classList.toggle("hidden", rol === "VECINO");
       }
+      const panelStaffPagos = document.getElementById("panel-staff-pagos");
+      if (panelStaffPagos) {
+      panelStaffPagos.style.display = (rol === "VECINO") ? "none" : "";
     }
-
+    if (rol === "VECINO") {
+      pagosRegistradosCampana = [];
+      localStorage.removeItem('pagosRegistradosCampana');
+      const tbodyPagos = document.getElementById('tabla-pagos-body');
+      if (tbodyPagos) tbodyPagos.innerHTML = '';
+      const badgePagos = document.getElementById('contador-pagos-badge');
+      if (badgePagos) badgePagos.textContent = '0 pagos';
+      const visorCont = document.getElementById("visor-cotejo-contenido");
+      const visorMeta = document.getElementById("visor-cotejo-meta");
+      if (visorCont) visorCont.innerHTML = "Sin capture seleccionado.";
+      if (visorMeta) visorMeta.textContent = "Seleccione un pago para inspeccionar su capture";
+    }
+  }
+    
     function abrirModalCambiarClave() {
       const rolActual = localStorage.getItem("gas_rol") || "VECINO";
       if (!["ADMIN", "OPERADOR"].includes(rolActual)) {
@@ -2021,6 +2050,7 @@ function activarLupaListado() {
 function obtenerBombonasDeRegistro(reg) {
   if (reg && Array.isArray(reg.bombonasDetalle) && reg.bombonasDetalle.length > 0) {
     return reg.bombonasDetalle.map((b) => ({
+      id: String((b && b.id) || '').trim(),
       tamano: String((b && b.tamano) || 'Sin tamaño').trim(),
       serial: String((b && b.serial) || '').trim(),
     }));
@@ -2033,11 +2063,13 @@ function obtenerBombonasDeRegistro(reg) {
     const match = parte.trim().match(/^(.+?)\s*\[([^\]]*)\]$/);
     if (match) {
       return {
+        id: '',
         tamano: match[1].trim(),
         serial: match[2].trim(),
       };
     }
     return {
+      id: '',
       tamano: parte.trim() || 'Sin tamaño',
       serial: '',
     };
@@ -2330,6 +2362,7 @@ function evaluarEstadoPagosCampana() {
       el.classList.toggle("cursor-not-allowed", Boolean(cerradoParaVecino));
     });
   }
+  actualizarBotonAgregarBombona();
 }
 
     function renderizarCampanas() {
@@ -2396,6 +2429,7 @@ function evaluarEstadoPagosCampana() {
     select.value = '';
     select.textContent = 'No hay operativo activo';
     evaluarEstadoPagosCampana();
+    renderizarOpcionesBombonasPago({ conservarSeleccion: true });
     return;
   }
 
@@ -2403,9 +2437,312 @@ function evaluarEstadoPagosCampana() {
   select.value = String(activa.id);
   select.textContent = `${activa.nombre} (${activa.estado || 'ACTIVA'})`;
   evaluarEstadoPagosCampana();
+  renderizarOpcionesBombonasPago({ conservarSeleccion: true });
 }
 
     // --- PESTAÑA 3: PAGOS, COTEJO Y CSV ---
+    function normalizarSerialBombona(valor) {
+      const serial = String(valor ?? '').trim().toUpperCase();
+      return (!serial || serial === 'SN' || serial === 'S/N') ? 'S/N' : serial;
+    }
+
+    function normalizarTamanoBombona(valor) {
+      return String(valor ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function obtenerCampanaPagoActual() {
+      const select = document.getElementById('pago-campana-select');
+      return String(select?.value || select?.dataset?.value || '').trim();
+    }
+
+    function obtenerBombonasPagoVecino(cedula) {
+      const cedulaBuscada = String(cedula || '').trim();
+      const encontrados = registrosGas.filter(r => String(r.cedula || '').trim() === cedulaBuscada);
+      const candidatos = [];
+      const vistos = new Set();
+
+      encontrados.forEach((reg, regIdx) => {
+        obtenerBombonasDeRegistro(reg).forEach((b, bIdx) => {
+          const numero = normalizarSerialBombona(b.serial);
+          const tamano = String(b.tamano || 'Sin tamaño').trim() || 'Sin tamaño';
+          const tamanoNorm = normalizarTamanoBombona(tamano);
+          let clave;
+
+          if (numero === 'S/N') {
+            const idOrigen = String(b.id || '').trim() || `fila-${regIdx}-${bIdx}`;
+            clave = `${cedulaBuscada}|S/N|${tamanoNorm}|${idOrigen}`;
+          } else {
+            clave = `${cedulaBuscada}|${numero}|${tamanoNorm}`;
+          }
+
+          if (vistos.has(clave)) return;
+          vistos.add(clave);
+          candidatos.push({ clave, cedula: cedulaBuscada, numero, tamano });
+        });
+      });
+
+      return candidatos;
+    }
+
+    function obtenerBombonasPagadasVecino(cedula, campanaId) {
+      const cedulaBuscada = String(cedula || '').trim();
+      const pagos = Array.isArray(pagosRegistradosCampana) ? pagosRegistradosCampana : [];
+      const resultado = [];
+
+      pagos.forEach(p => {
+        if (String(p?.cedula || '').trim() !== cedulaBuscada) return;
+        if (campanaId && String(p?.campanaId || '').trim() !== campanaId) return;
+        (Array.isArray(p?.bombonas) ? p.bombonas : []).forEach(b => {
+          resultado.push({
+            numero: normalizarSerialBombona(b?.numero),
+            tamano: String(b?.tamano || '').trim()
+          });
+        });
+      });
+
+      return resultado;
+    }
+
+    function validarCarritoBombonas(carrito, pagosBombonas, candidatos) {
+      const items = Array.isArray(carrito) ? carrito : [];
+      const pagos = Array.isArray(pagosBombonas) ? pagosBombonas : [];
+      const pagadasNumeradas = new Set();
+      const snPagadasPorTamano = new Map();
+
+      pagos.forEach(b => {
+        const numero = normalizarSerialBombona(b.numero ?? b.numero_bombona);
+        const tamano = String(b.tamano ?? b.bombona_tamano ?? '').trim();
+        const tamKey = normalizarTamanoBombona(tamano);
+        if (numero === 'S/N') {
+          snPagadasPorTamano.set(tamKey, (snPagadasPorTamano.get(tamKey) || 0) + 1);
+        } else {
+          pagadasNumeradas.add(`${numero}|${tamKey}`);
+        }
+      });
+
+      for (const item of items) {
+        const numero = normalizarSerialBombona(item.numero);
+        const tamano = String(item.tamano || 'Sin tamaño').trim();
+        const tamKey = normalizarTamanoBombona(tamano);
+        if (numero !== 'S/N' && pagadasNumeradas.has(`${numero}|${tamKey}`)) {
+          return {
+            ok: false,
+            tipo: 'numero',
+            mensaje: `La bombona N° ${numero} (${tamano}) ya fue registrada como pagada en este operativo.`
+          };
+        }
+      }
+
+      const snRegistradasPorTamano = new Map();
+      const snCarritoPorTamano = new Map();
+      (Array.isArray(candidatos) ? candidatos : []).forEach(c => {
+        if (normalizarSerialBombona(c.numero) !== 'S/N') return;
+        const tamKey = normalizarTamanoBombona(c.tamano);
+        snRegistradasPorTamano.set(tamKey, (snRegistradasPorTamano.get(tamKey) || 0) + 1);
+      });
+      items.forEach(item => {
+        if (normalizarSerialBombona(item.numero) !== 'S/N') return;
+        const tamKey = normalizarTamanoBombona(item.tamano);
+        snCarritoPorTamano.set(tamKey, (snCarritoPorTamano.get(tamKey) || 0) + 1);
+      });
+
+      const tamanosSn = new Set([
+        ...snRegistradasPorTamano.keys(),
+        ...snPagadasPorTamano.keys(),
+        ...snCarritoPorTamano.keys()
+      ]);
+      for (const tamKey of tamanosSn) {
+        const registradas = snRegistradasPorTamano.get(tamKey) || 0;
+        const pagadas = snPagadasPorTamano.get(tamKey) || 0;
+        const enCarrito = snCarritoPorTamano.get(tamKey) || 0;
+        if (pagadas + enCarrito > registradas) {
+          const tamanoVisual = (Array.isArray(candidatos) ? candidatos : [])
+            .find(c => normalizarTamanoBombona(c.tamano) === tamKey)?.tamano
+            || items.find(b => normalizarTamanoBombona(b.tamano) === tamKey)?.tamano
+            || 'sin serial';
+          return {
+            ok: false,
+            tipo: 'sn',
+            mensaje: `Las bombonas sin serial (${tamanoVisual}) de este vecino ya están pagadas o agregadas en este operativo.`
+          };
+        }
+      }
+
+      return { ok: true };
+    }
+
+    function calcularEstadoBombonasPago(cedula, campanaId) {
+      const candidatos = obtenerBombonasPagoVecino(cedula);
+      const pagos = obtenerBombonasPagadasVecino(cedula, campanaId);
+      const carrito = bombonasSeleccionadasPago.filter(b => String(b.cedula || '').trim() === String(cedula || '').trim());
+      const carritoClaves = new Set(carrito.map(b => b.clave));
+      const pagadasNumeradas = new Set();
+      const snPagadasPorTamano = new Map();
+
+      pagos.forEach(b => {
+        const numero = normalizarSerialBombona(b.numero);
+        const tamKey = normalizarTamanoBombona(b.tamano);
+        if (numero === 'S/N') {
+          snPagadasPorTamano.set(tamKey, (snPagadasPorTamano.get(tamKey) || 0) + 1);
+        } else {
+          pagadasNumeradas.add(`${numero}|${tamKey}`);
+        }
+      });
+
+      const snRegistradasPorTamano = new Map();
+      const snCarritoPorTamano = new Map();
+      candidatos.forEach(c => {
+        if (c.numero !== 'S/N') return;
+        const tamKey = normalizarTamanoBombona(c.tamano);
+        snRegistradasPorTamano.set(tamKey, (snRegistradasPorTamano.get(tamKey) || 0) + 1);
+      });
+      carrito.forEach(b => {
+        if (normalizarSerialBombona(b.numero) !== 'S/N') return;
+        const tamKey = normalizarTamanoBombona(b.tamano);
+        snCarritoPorTamano.set(tamKey, (snCarritoPorTamano.get(tamKey) || 0) + 1);
+      });
+
+      const snPagadasPendientes = new Map();
+      const snDisponibles = new Map();
+      [...new Set([...snRegistradasPorTamano.keys(), ...snCarritoPorTamano.keys()])].forEach(tamKey => {
+        const registradas = snRegistradasPorTamano.get(tamKey) || 0;
+        const pagadas = snPagadasPorTamano.get(tamKey) || 0;
+        const enCarrito = snCarritoPorTamano.get(tamKey) || 0;
+        snPagadasPendientes.set(tamKey, Math.min(pagadas, registradas));
+        snDisponibles.set(tamKey, Math.max(registradas - pagadas - enCarrito, 0));
+      });
+
+      const opciones = [];
+      let enCarrito = 0;
+      let yaPagadas = 0;
+
+      candidatos.forEach(c => {
+        const tamKey = normalizarTamanoBombona(c.tamano);
+        if (c.numero === 'S/N') {
+          const pendientes = snPagadasPendientes.get(tamKey) || 0;
+          if (pendientes > 0 && !carritoClaves.has(c.clave)) {
+            snPagadasPendientes.set(tamKey, pendientes - 1);
+            yaPagadas += 1;
+            return;
+          }
+          if (carritoClaves.has(c.clave)) {
+            enCarrito += 1;
+            return;
+          }
+          const disponibles = snDisponibles.get(tamKey) || 0;
+          if (disponibles > 0) {
+            snDisponibles.set(tamKey, disponibles - 1);
+            opciones.push(c);
+          }
+          return;
+        }
+
+        if (pagadasNumeradas.has(`${c.numero}|${tamKey}`)) {
+          yaPagadas += 1;
+          return;
+        }
+        if (carritoClaves.has(c.clave)) {
+          enCarrito += 1;
+          return;
+        }
+        opciones.push(c);
+      });
+
+      return {
+        candidatos,
+        opciones,
+        enCarrito,
+        yaPagadas,
+        total: candidatos.length
+      };
+    }
+
+    function mostrarAvisoBombonaPago(mensaje, tipo = 'info') {
+      const el = document.getElementById('aviso-bombona-pago');
+      if (!el) return;
+      if (!mensaje) {
+        el.className = 'hidden';
+        el.textContent = '';
+        return;
+      }
+      const estilos = {
+        ok: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+        warn: 'bg-amber-50 border-amber-200 text-amber-800',
+        error: 'bg-rose-50 border-rose-200 text-rose-800',
+        info: 'bg-slate-50 border-slate-200 text-slate-700'
+      };
+      el.className = `mt-1 text-[11px] font-semibold border rounded-lg px-2.5 py-2 ${estilos[tipo] || estilos.info}`;
+      el.textContent = mensaje;
+    }
+
+    function actualizarBotonAgregarBombona() {
+      const btn = document.getElementById('btn-agregar-bombona');
+      if (!btn) return;
+      const select = document.getElementById('pago-bombona-select');
+      const rol = localStorage.getItem('gas_rol') || 'VECINO';
+      const campanaId = obtenerCampanaPagoActual();
+      const campana = campanasGas.find(c => String(c.id) === campanaId);
+      const cerradoParaVecino = rol !== 'ADMIN' && campana
+        && (Boolean(campana.pagosCerrados) || campana.estado !== 'ACTIVA');
+      btn.disabled = Boolean(
+        agregandoBombonaEnCurso
+        || pagoEnCurso
+        || cerradoParaVecino
+        || !select
+        || !select.value
+      );
+    }
+
+    function renderizarOpcionesBombonasPago(opts = {}) {
+      const select = document.getElementById('pago-bombona-select');
+      if (!select) return null;
+      const conservarSeleccion = opts.conservarSeleccion !== false;
+      const seleccionPrevia = select.value;
+      const cedula = (document.getElementById('pago-cedula')?.value || '').trim();
+      const campanaId = obtenerCampanaPagoActual();
+      let estado = { candidatos: [], opciones: [], enCarrito: 0, yaPagadas: 0, total: 0 };
+      let placeholder = 'Primero busque una cédula...';
+
+      if (!campanaId) {
+        placeholder = 'No hay operativo activo';
+      } else if (vecinoPagoActual && vecinoPagoActual.cedula === cedula) {
+        estado = calcularEstadoBombonasPago(cedula, campanaId);
+        if (!estado.candidatos.length) {
+          placeholder = 'No hay bombonas registradas para este vecino';
+        } else if (!estado.opciones.length) {
+          placeholder = estado.yaPagadas > 0
+            ? 'No quedan bombonas disponibles: ya fueron pagadas o agregadas.'
+            : 'Todas las bombonas del vecino ya están en este pago.';
+        } else {
+          placeholder = `Seleccione una bombona (${estado.opciones.length} disponible${estado.opciones.length === 1 ? '' : 's'})...`;
+        }
+      }
+
+      select.innerHTML = '';
+      const opcionInicial = document.createElement('option');
+      opcionInicial.value = '';
+      opcionInicial.textContent = placeholder;
+      select.appendChild(opcionInicial);
+
+      estado.opciones.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.clave;
+        opt.dataset.numeroBombona = c.numero;
+        opt.dataset.tamanoBombona = c.tamano;
+        opt.textContent = `N° ${c.numero} - ${c.tamano}`;
+        select.appendChild(opt);
+      });
+
+      if (conservarSeleccion && seleccionPrevia && estado.opciones.some(c => c.clave === seleccionPrevia)) {
+        select.value = seleccionPrevia;
+      } else {
+        select.value = '';
+      }
+
+      mostrarPrecioBombonaSeleccionada();
+      return estado;
+    }
+
     function buscarVecinoParaPago(cedulaIngresada) {
       const inputCedula = document.getElementById('pago-cedula');
       const inputNombre = document.getElementById('pago-nombre');
@@ -2417,26 +2754,30 @@ function evaluarEstadoPagosCampana() {
       }
       const encontrados = registrosGas.filter(r => String(r.cedula).trim() === cedulaBuscada);
       if (!encontrados.length) {
+        vecinoPagoActual = null;
+        if (bombonasSeleccionadasPago.length && String(bombonasSeleccionadasPago[0]?.cedula || '').trim() !== cedulaBuscada) {
+          bombonasSeleccionadasPago = [];
+          refrescarResumenPagoMixto();
+        }
         inputNombre.value = "";
-        selectBombona.innerHTML = '<option value="">No hay bombonas registradas</option>';
+        mostrarAvisoBombonaPago('');
+        renderizarOpcionesBombonasPago({ conservarSeleccion: false });
         alert(`⚠️ La cédula "${cedulaBuscada}" no se encuentra registrada.`);
         return;
       }
+      if (bombonasSeleccionadasPago.length && String(bombonasSeleccionadasPago[0]?.cedula || '').trim() !== cedulaBuscada) {
+        bombonasSeleccionadasPago = [];
+        refrescarResumenPagoMixto();
+      }
+
+      vecinoPagoActual = {
+        cedula: cedulaBuscada,
+        nombre: encontrados[0].nombre || '',
+        campaniaId: obtenerCampanaPagoActual()
+      };
       inputNombre.value = encontrados[0].nombre || '';
-      selectBombona.innerHTML = '<option value="">Seleccione la bombona a pagar...</option>';
-      encontrados.forEach((reg, idx) => {
-        (reg.bombonasDetalle || []).forEach((b, bIdx) => {
-          const numB = String(b.serial || 'S/N').trim();
-          const tamB = String(b.tamano || '').trim();
-          const opt = document.createElement('option');
-          opt.value = `${numB}__${idx}_${bIdx}`;
-          opt.dataset.numeroBombona = numB;
-          opt.dataset.tamanoBombona = tamB;
-          opt.textContent = `N° ${numB} - ${tamB}`;
-          selectBombona.appendChild(opt);
-        });
-      });
-      mostrarPrecioBombonaSeleccionada();
+      mostrarAvisoBombonaPago('');
+      renderizarOpcionesBombonasPago({ conservarSeleccion: false });
     }
 
     function obtenerPrecioBombonaEnCampana(tamanoTexto) {
@@ -2460,12 +2801,14 @@ function evaluarEstadoPagosCampana() {
       if (!selectBombona || !avisoEl) return;
       if (!selectBombona.value) {
         avisoEl.textContent = "";
+        actualizarBotonAgregarBombona();
         return;
       }
       const op = selectBombona.options[selectBombona.selectedIndex];
       const tamano = op?.dataset?.tamanoBombona || "";
       const precio = obtenerPrecioBombonaEnCampana(tamano);
       avisoEl.textContent = `Precio en operativo (${tamano}): Bs. ${precio.toFixed(2)} — Pulsa "+ Adicionar".`;
+      actualizarBotonAgregarBombona();
     }
 
     function refrescarPreciosCarritoYSeleccion() {
@@ -2477,49 +2820,143 @@ function evaluarEstadoPagosCampana() {
       refrescarResumenPagoMixto();
     }
 
-    function agregarBombonaAlCarrito() {
+    async function obtenerFilasPagoServidorVecino(cedula, campanaId) {
+      if (!sbClient) return [];
+      const { data, error } = await sbClient
+        .from('pagos_gas')
+        .select('lote_pago,campana_id,cedula,numero_bombona,bombona_tamano')
+        .eq('campana_id', campanaId)
+        .eq('cedula', cedula);
+      if (error) throw error;
+      return Array.isArray(data) ? data : [];
+    }
+
+    function convertirFilasPagoABombonas(filas) {
+      return (Array.isArray(filas) ? filas : []).map(f => ({
+        numero: f.numero_bombona,
+        tamano: f.bombona_tamano
+      }));
+    }
+
+    async function verificarCarritoContraServidor(carrito, cedula, campanaId, candidatos) {
+      if (!sbClient) return;
+      let filas;
+      try {
+        filas = await obtenerFilasPagoServidorVecino(cedula, campanaId);
+      } catch (error) {
+        console.warn("No se pudo consultar pagos en Supabase antes de guardar:", error);
+        throw new Error("No se pudo verificar si la bombona ya fue pagada. Revisa tu conexión e inténtalo de nuevo.");
+      }
+      const validacion = validarCarritoBombonas(carrito, convertirFilasPagoABombonas(filas), candidatos);
+      if (!validacion.ok) {
+        const error = new Error(validacion.mensaje);
+        error.esDuplicadoPago = true;
+        throw error;
+      }
+    }
+
+    async function recargarPagosYRefrescarVista(conservarSeleccion = true) {
+      if (sbClient) {
+        try {
+          await cargarPagosDesdeSupabase();
+        } catch (error) {
+          console.warn("No se pudo actualizar la lista de pagos:", error);
+        }
+      }
+      renderizarTablaPagos();
+      renderizarResumenPdvsa();
+      renderizarOpcionesBombonasPago({ conservarSeleccion });
+    }
+
+    async function agregarBombonaAlCarrito() {
+      if (agregandoBombonaEnCurso || pagoEnCurso) return;
       const selectBombona = document.getElementById("pago-bombona-select");
       if (!selectBombona || !selectBombona.value) {
-        alert("Selecciona primero una bombona del vecino.");
+        mostrarAvisoBombonaPago("Selecciona primero una bombona disponible del vecino.", "info");
         return;
       }
       const cedula = (document.getElementById("pago-cedula")?.value || "").trim();
-      const campanaId = (document.getElementById("pago-campana-select")?.value || "").trim();
-      const op = selectBombona.options[selectBombona.selectedIndex];
-      const numero = String(op?.dataset?.numeroBombona || "S/N").trim().toUpperCase();
-      const tamano = String(op?.dataset?.tamanoBombona || "").trim();
-      const clave = `${cedula}__${numero}__${tamano}`;
-
-      if (bombonasSeleccionadasPago.some(x => x.clave === clave)) {
-        alert("Esa bombona ya está agregada en este pago.");
+      const campanaId = obtenerCampanaPagoActual();
+      if (!campanaId || !vecinoPagoActual || vecinoPagoActual.cedula !== cedula || vecinoPagoActual.campaniaId !== campanaId) {
+        mostrarAvisoBombonaPago("La cédula o el operativo cambió. Vuelve a buscar al vecino antes de agregar.", "warn");
+        renderizarOpcionesBombonasPago({ conservarSeleccion: false });
         return;
       }
 
-      if (numero && numero !== "S/N") {
-        const yaPagada = pagosRegistradosCampana.some(p =>
-          String(p.campanaId) === campanaId &&
-          Array.isArray(p.bombonas) &&
-          p.bombonas.some(b => String(b.numero || '').trim().toUpperCase() === numero)
-        );
-        if (yaPagada) {
-          alert(`⚠️ La bombona N° ${numero} ya fue registrada como pagada en este operativo.`);
-          return;
-        }
+      const clave = String(selectBombona.value || '').trim();
+      const estado = calcularEstadoBombonasPago(cedula, campanaId);
+      const candidato = estado.opciones.find(c => c.clave === clave);
+      if (!candidato) {
+        renderizarOpcionesBombonasPago({ conservarSeleccion: false });
+        mostrarAvisoBombonaPago("Esa bombona ya está agregada o ya fue pagada. Elige otra disponible.", "warn");
+        return;
       }
 
-      bombonasSeleccionadasPago.push({
-        clave,
+      const item = {
+        clave: candidato.clave,
         cedula,
-        numero,
-        tamano,
-        precio: obtenerPrecioBombonaEnCampana(tamano)
-      });
-      refrescarResumenPagoMixto();
+        numero: candidato.numero,
+        tamano: candidato.tamano,
+        precio: obtenerPrecioBombonaEnCampana(candidato.tamano)
+      };
+      const btnAgregar = document.getElementById('btn-agregar-bombona');
+      agregandoBombonaEnCurso = true;
+      actualizarBotonAgregarBombona();
+      if (btnAgregar) btnAgregar.textContent = 'Validando...';
+
+      try {
+        let validacionServidor = null;
+        if (sbClient) {
+          try {
+            const filas = await obtenerFilasPagoServidorVecino(cedula, campanaId);
+            validacionServidor = validarCarritoBombonas(
+              [...bombonasSeleccionadasPago, item],
+              convertirFilasPagoABombonas(filas),
+              estado.candidatos
+            );
+          } catch (error) {
+            console.warn("No se pudo verificar el pago en Supabase antes de agregar la bombona:", error);
+          }
+        }
+
+        if (validacionServidor && !validacionServidor.ok) {
+          await recargarPagosYRefrescarVista(false);
+          mostrarAvisoBombonaPago(`⚠️ ${validacionServidor.mensaje} No se agregó de nuevo al reporte.`, "warn");
+          return;
+        }
+
+        const cedulaActual = (document.getElementById("pago-cedula")?.value || "").trim();
+        if (cedulaActual !== cedula || obtenerCampanaPagoActual() !== campanaId || !vecinoPagoActual || vecinoPagoActual.cedula !== cedula) {
+          return;
+        }
+
+        const estadoActual = calcularEstadoBombonasPago(cedula, campanaId);
+        if (!estadoActual.opciones.some(c => c.clave === clave) || bombonasSeleccionadasPago.some(b => b.clave === clave)) {
+          renderizarOpcionesBombonasPago({ conservarSeleccion: false });
+          mostrarAvisoBombonaPago("Esa bombona ya está agregada o ya fue pagada. Elige otra disponible.", "warn");
+          return;
+        }
+
+        bombonasSeleccionadasPago.push(item);
+        refrescarResumenPagoMixto();
+        const estadoDespues = renderizarOpcionesBombonasPago({ conservarSeleccion: false });
+        if (estadoDespues && estadoDespues.opciones.length > 0) {
+          mostrarAvisoBombonaPago(`✓ Bombona N° ${item.numero} (${item.tamano}) agregada. Puedes seleccionar otra de las ${estadoDespues.opciones.length} disponible(s).`, "ok");
+        } else {
+          mostrarAvisoBombonaPago(`✓ Bombona N° ${item.numero} (${item.tamano}) agregada. No quedan más bombonas disponibles de este vecino.`, "ok");
+        }
+      } finally {
+        agregandoBombonaEnCurso = false;
+        if (btnAgregar) btnAgregar.textContent = '+ Adicionar';
+        actualizarBotonAgregarBombona();
+      }
     }
 
     function quitarBombonaCarrito(index) {
       bombonasSeleccionadasPago.splice(index, 1);
       refrescarResumenPagoMixto();
+      renderizarOpcionesBombonasPago({ conservarSeleccion: true });
+      mostrarAvisoBombonaPago("Bombona retirada del reporte. Ya puedes volver a seleccionarla si lo necesitas.", "info");
     }
 
     function refrescarResumenPagoMixto() {
@@ -2630,12 +3067,16 @@ function evaluarEstadoPagosCampana() {
         estadoEl.textContent = "";
       }
       captureComprimidoBlob = null;
+      vecinoPagoActual = null;
       bombonasSeleccionadasPago = [];
       refrescarResumenPagoMixto();
+      renderizarOpcionesBombonasPago({ conservarSeleccion: false });
+      mostrarAvisoBombonaPago('');
     }
 
     async function enviarPagoVecinal(event) {
       event.preventDefault();
+      if (pagoEnCurso) return;
       const btnSubmit = document.getElementById('btn-submit-pago');
       const textoOriginal = btnSubmit ? btnSubmit.textContent : 'Registrar Pago y Validar';
 
@@ -2651,6 +3092,8 @@ function evaluarEstadoPagosCampana() {
           return;
         }
 
+      pagoEnCurso = true;
+      actualizarBotonAgregarBombona();
       if (btnSubmit) {
         btnSubmit.disabled = true;
         btnSubmit.textContent = "Validando y guardando...";
@@ -2673,6 +3116,29 @@ function evaluarEstadoPagosCampana() {
 
         if (!cedula || !bombonasSeleccionadasPago.length) {
           alert("Verifica la cédula y agrega al menos una bombona antes de registrar.");
+          return;
+        }
+
+        const contextoValido = vecinoPagoActual
+          && vecinoPagoActual.cedula === cedula
+          && vecinoPagoActual.campaniaId === campanaId;
+        const candidatosPago = obtenerBombonasPagoVecino(cedula);
+        const mismoVecinoEnCarrito = bombonasSeleccionadasPago.every(
+          b => String(b.cedula || '').trim() === cedula
+        );
+        if (!campanaId || !contextoValido || !candidatosPago.length || !mismoVecinoEnCarrito) {
+          alert("La cédula o el operativo cambió desde que buscaste al vecino. Vuelve a buscar la cédula y verifica las bombonas antes de registrar el pago.");
+          return;
+        }
+
+        const validacionLocal = validarCarritoBombonas(
+          bombonasSeleccionadasPago,
+          obtenerBombonasPagadasVecino(cedula, campanaId),
+          candidatosPago
+        );
+        if (!validacionLocal.ok) {
+          await recargarPagosYRefrescarVista(true);
+          alert(`⚠️ ${validacionLocal.mensaje}\n\nRetira esa bombona del reporte antes de registrar el pago.`);
           return;
         }
 
@@ -2701,10 +3167,15 @@ function evaluarEstadoPagosCampana() {
           }
         }
 
+        await verificarCarritoContraServidor(bombonasSeleccionadasPago, cedula, campanaId, candidatosPago);
+
         let captureInfo = { path: '', url: '' };
         if (archivoCapture || captureComprimidoBlob) {
           captureInfo = await subirCaptureSupabase(campanaId, cedula, referencia, archivoCapture);
         }
+
+        // Revalidar justo antes de insertar para cubrir cambios hechos desde otro dispositivo.
+        await verificarCarritoContraServidor(bombonasSeleccionadasPago, cedula, campanaId, candidatosPago);
 
         const vecinoObj = registrosGas.find(r => String(r.cedula).trim() === cedula);
         const telefonoVecino = limpiarTelefonoInput(vecinoObj?.telefono || '');
@@ -2771,7 +3242,9 @@ function evaluarEstadoPagosCampana() {
 
           const { error: errPago } = await sbClient.from('pagos_gas').insert(filasPago);
           if (errPago) {
-            throw new Error("Supabase rechazó el pago: " + errPago.message);
+            const errorPago = new Error("Supabase rechazó el pago: " + errPago.message);
+            errorPago.code = errPago.code;
+            throw errorPago;
           }
           setEstadoSync("● Sincronizado Supabase", true);
         }
@@ -2786,13 +3259,26 @@ function evaluarEstadoPagosCampana() {
         alert(`✓ Pago registrado y sincronizado: Total Bs. ${totalPagar.toFixed(2)}`);
       } catch (err) {
         console.error("Error al registrar pago:", err);
-        setEstadoSync("! Error al guardar pago en SB", false);
-        alert("⚠️ " + (err?.message || "Ocurrió un error al validar o guardar el pago."));
+        const esDuplicado = Boolean(err?.esDuplicadoPago)
+          || err?.code === '23505'
+          || /duplicate key|llave duplicada|unique constraint/i.test(String(err?.message || ''));
+        if (esDuplicado) {
+          await recargarPagosYRefrescarVista(true);
+          const mensajeDuplicado = err?.esDuplicadoPago
+            ? `${err.message}\n\nRetira esa bombona del reporte antes de registrar el pago.`
+            : "Esa bombona ya fue registrada como pagada en este operativo. Actualizamos la lista; retírala del reporte antes de intentar de nuevo.";
+          alert("⚠️ " + mensajeDuplicado);
+        } else {
+          setEstadoSync("! Error al guardar pago en SB", false);
+          alert("⚠️ " + (err?.message || "Ocurrió un error al validar o guardar el pago."));
+        }
       } finally {
+        pagoEnCurso = false;
         if (btnSubmit) {
           btnSubmit.disabled = false;
           btnSubmit.textContent = textoOriginal;
         }
+        actualizarBotonAgregarBombona();
       }
     }
 
